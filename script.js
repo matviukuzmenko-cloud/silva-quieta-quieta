@@ -24,6 +24,9 @@
     if (stats.assets) $$('[data-asset]').forEach((el) => {
       el.textContent = fmtNum(stats.assets[el.dataset.asset] || 0);
     });
+    if (stats.apps) $$('[data-app]').forEach((el) => {
+      el.textContent = fmtNum(stats.apps[el.dataset.app] || 0);
+    });
     if (stats.dates) $$('[data-tag]').forEach((el) => {
       const d = stats.dates[el.dataset.tag];
       if (!d) return;
@@ -39,7 +42,7 @@
     return null;
   }
   function loadStats() {
-    if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-tag]')) return;
+    if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-app], [data-tag]')) return;
     stats = readCache();
     renderStats();
     const get = (url) => fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
@@ -54,7 +57,9 @@
         const latest = releases.length ? dmg(releases[0]) : 0;
         const assets = {};
         const dates = {};
+        const apps = { quieta: 0, memo: 0, arca: 0 };
         releases.forEach((rel) => {
+          apps[/^memo-/i.test(rel.tag_name) ? 'memo' : /^arca-/i.test(rel.tag_name) ? 'arca' : 'quieta'] += dmg(rel);
           dates[rel.tag_name] = rel.published_at;
           (rel.assets || []).forEach((a) => { assets[a.name] = (assets[a.name] || 0) + (Number(a.download_count) || 0); });
         });
@@ -64,6 +69,7 @@
           latest,
           stars: Number(repo.stargazers_count) || 0,
           assets,
+          apps,
           dates
         };
         store.set(CACHE_KEY, JSON.stringify(stats));
@@ -486,21 +492,12 @@
 
   loadStats();
 
-  const desk = $('#desk');
-  if (desk && !reduced) {
-    const items = $$('.di', desk);
-    const set = (it, k, dx) => { const s = it.querySelector('.island'); s.style.setProperty('--k', k); s.style.setProperty('--dx', dx); };
-    desk.addEventListener('pointermove', (e) => {
-      const r = desk.getBoundingClientRect();
-      const px = e.clientX - r.left, py = e.clientY - r.top, R = r.width * 0.22;
-      items.forEach((it) => {
-        const b = it.getBoundingClientRect();
-        const dx = px - (b.left + b.width / 2 - r.left), dy = py - (b.top + b.height / 2 - r.top);
-        const k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / R);
-        set(it, k.toFixed(3), Math.max(-1, Math.min(1, dx / R)).toFixed(3));
-      });
-    });
-    desk.addEventListener('pointerleave', () => items.forEach((it) => set(it, 0, 0)));
+  const tv = $('#terra-video');
+  if (tv && !reduced) {
+    const play = () => { const p = tv.play(); if (p) p.catch(() => {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) play(); else tv.pause(); }), { threshold: 0.2 }).observe(tv);
+    } else play();
   }
 
 })();
