@@ -493,11 +493,14 @@
   loadStats();
 
   const tv = $('#terra-video');
-  if (tv && !reduced) {
-    const play = () => { const p = tv.play(); if (p) p.catch(() => {}); };
-    if ('IntersectionObserver' in window) {
+  if (tv) {
+    const fallback = () => { tv.controls = true; };
+    const play = () => { const p = tv.play(); if (p && p.catch) p.catch(fallback); };
+    if (reduced) fallback();
+    else if ('IntersectionObserver' in window) {
       new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) play(); else tv.pause(); }), { threshold: 0.2 }).observe(tv);
     } else play();
+    tv.addEventListener('error', fallback);
   }
 
 })();
