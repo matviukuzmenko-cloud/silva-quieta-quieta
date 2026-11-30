@@ -8,7 +8,7 @@
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
 
-  const GH_REPO = 'matviikuzmenko-cloud/silva-quieta';
+  const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
   const CACHE_KEY = 'silva-gh-stats-v2';
   let stats = null;
@@ -27,8 +27,8 @@
     if (stats.apps) $$('[data-app]').forEach((el) => {
       el.textContent = fmtNum(stats.apps[el.dataset.app] || 0);
     });
-    if (stats.dates) $$('[data-tag]').forEach((el) => {
-      const d = stats.dates[el.dataset.tag];
+    if (stats.dates) $$('[data-adate]').forEach((el) => {
+      const d = stats.dates[el.dataset.adate];
       if (!d) return;
       el.setAttribute('datetime', d.slice(0, 10));
       try { el.textContent = new Date(d).toLocaleDateString(lang() === 'en' ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
@@ -42,7 +42,7 @@
     return null;
   }
   function loadStats() {
-    if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-app], [data-tag]')) return;
+    if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-app], [data-adate]')) return;
     stats = readCache();
     renderStats();
     const get = (url) => fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
@@ -59,9 +59,12 @@
         const dates = {};
         const apps = { quieta: 0, memo: 0, arca: 0 };
         releases.forEach((rel) => {
-          apps[/^memo-/i.test(rel.tag_name) ? 'memo' : /^arca-/i.test(rel.tag_name) ? 'arca' : 'quieta'] += dmg(rel);
-          dates[rel.tag_name] = rel.published_at;
-          (rel.assets || []).forEach((a) => { assets[a.name] = (assets[a.name] || 0) + (Number(a.download_count) || 0); });
+          (rel.assets || []).forEach((a) => {
+            const n = Number(a.download_count) || 0;
+            assets[a.name] = (assets[a.name] || 0) + n;
+            if (a.created_at) dates[a.name] = a.created_at;
+            if (/\.(dmg|zip)$/i.test(a.name)) apps[/memo/i.test(a.name) ? 'memo' : /arca/i.test(a.name) ? 'arca' : 'quieta'] += n;
+          });
         });
         const saved = readCache();
         stats = {
