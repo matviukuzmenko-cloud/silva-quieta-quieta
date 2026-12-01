@@ -808,3 +808,56 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 .terra-video { max-width: 1100px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--win-shadow); background: #000; }
 .terra-video video { display: block; width: 100%; height: auto; }
 .mkey { cursor: default; }
+
+/* ───── Terra Mode: интерактивный рабочий стол macOS (canvas) ───── */
+.tdesk { position: relative; max-width: 1000px; margin: 0 auto; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; color: #fff;
+  background: #186B8C; border: 1px solid var(--border-strong); box-shadow: var(--win-shadow); isolation: isolate; user-select: none; -webkit-user-select: none; }
+.tdesk canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; -webkit-tap-highlight-color: transparent; outline: none; }
+.tdesk-bar { position: absolute; inset: 0 0 auto 0; z-index: 3; height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px;
+  font-size: 12.5px; line-height: 1; color: #fff; background: rgba(8, 36, 54, .34); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.1); text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.tbar-l, .tbar-r { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.tbar-l { gap: 16px; }
+.tlogo { width: 9px; height: 13px; fill: #fff; flex: none; }
+.tbar-l b { font-weight: 700; }
+.tbar-l .tm { opacity: .9; }
+.tbar-r { gap: 6px; }
+.tseg { display: inline-flex; padding: 2px; border-radius: 8px; background: rgba(255,255,255,.12); }
+.tdesk-bar button { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border: 0; border-radius: 6px; font: inherit; color: inherit; background: transparent; cursor: pointer; text-shadow: inherit; transition: background-color .2s var(--ease), color .2s; }
+.tdesk-bar button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tdesk-bar button:hover { background: rgba(255,255,255,.18); }
+.tdesk-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.tseg button[aria-pressed="true"] { background: rgba(255,255,255,.92); color: #0d3a52; text-shadow: none; }
+.tbtn { background: rgba(255,255,255,.1) !important; }
+.tbtn:hover { background: rgba(255,255,255,.22) !important; }
+
+.tdock { position: absolute; left: 50%; bottom: 10px; z-index: 3; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 10px; padding: 8px 12px 9px; border-radius: 22px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: saturate(170%) blur(22px); backdrop-filter: saturate(170%) blur(22px);
+  box-shadow: 0 14px 34px rgba(0,20,35,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+.tdock button { position: relative; flex: none; width: 54px; height: 54px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 15px; cursor: pointer; color: #fff;
+  background: linear-gradient(160deg, rgba(255,255,255,.34), rgba(255,255,255,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 14px rgba(0,25,40,.28);
+  transform-origin: 50% 100%; transition: transform .28s var(--out); -webkit-tap-highlight-color: transparent; }
+.tdock button svg { display: block; width: 100%; height: 100%; }
+.tdock button i { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px); padding: 3px 9px; border-radius: 7px; font: 500 12px/1.3 var(--font); font-style: normal; white-space: nowrap;
+  color: #fff; background: rgba(8,36,54,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--out); }
+.tdock button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tdock button.bounce { animation: tbounce .6s var(--out); }
+@keyframes tbounce { 0%,100% { translate: 0 0; } 30% { translate: 0 -16px; } 60% { translate: 0 -5px; } }
+@media (hover: hover) {
+  .tdock button:hover { transform: scale(1.42) translateY(-4px); z-index: 2; }
+  .tdock button:hover + button, .tdock button:has(+ button:hover) { transform: scale(1.18) translateY(-1px); }
+  .tdock button:hover i { opacity: 1; transform: translate(-50%, 0); }
+}
+.tdesk.is-night .tdock, .tdesk.is-night .tdesk-bar { background-color: rgba(4, 22, 36, .42); }
+#terra .demo-hint { max-width: 62ch; margin: 18px auto 0; }
+
+@media (max-width: 640px) {
+  .tdesk { aspect-ratio: 4 / 5; border-radius: 20px; }
+  .tbar-l .tm { display: none; }
+  .tdesk-bar { padding: 0 8px; }
+  .tdesk-bar .lbl { display: none !important; }
+  .tdesk-bar button { padding: 0 7px; }
+  .tdock { gap: 7px; padding: 6px 9px 7px; bottom: 8px; }
+  .tdock button { width: 46px; height: 46px; border-radius: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .tdock button, .tdock button i { transition: none; } .tdock button.bounce { animation: none; } }
