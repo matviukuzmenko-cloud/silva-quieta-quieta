@@ -8,9 +8,8 @@
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
 
-  const GH_REPO = 'matviikuzmenko-cloud/silva-quieta';
-  const GH_API = 'https://api.github.com/repos/' + GH_REPO;
-  const CACHE_KEY = 'silva-gh-stats-v2';
+  const GH_REPOS = ['matviukuzmenko-cloud/silva-quieta', 'matviikuzmenko-cloud/silva-quieta'];
+  const CACHE_KEY = 'silva_downloads_cache';
   let stats = null;
   const fmtNum = (n) => {
     const v = Number(n);
@@ -36,8 +35,8 @@
   }
   function readCache() {
     try {
-      const d = JSON.parse(store.get(CACHE_KEY) || 'null');
-      if (d && isFinite(d.total) && isFinite(d.stars)) return d;
+      const d = JSON.parse(store.get(CACHE_KEY) || store.get('silva-gh-stats-v2') || 'null');
+      if (d && isFinite(d.total)) return d;
     } catch (e) {}
     return null;
   }
@@ -47,11 +46,22 @@
     renderStats();
     const get = (url) => fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
-    Promise.all([get(GH_API + '/releases?per_page=100'), get(GH_API)])
-      .then(([releases, repo]) => {
-        if (!Array.isArray(releases) || !repo) return;
+    // Try each known spelling of the owner until the releases request succeeds
+    const fetchReleases = (i) => {
+      if (i >= GH_REPOS.length) return Promise.reject(new Error('no repo'));
+      const api = 'https://api.github.com/repos/' + GH_REPOS[i];
+      return get(api + '/releases?per_page=100')
+        .then((releases) => {
+          if (!Array.isArray(releases)) throw new Error('bad');
+          return get(api).catch(() => null).then((repo) => ({ releases, repo }));
+        })
+        .catch(() => fetchReleases(i + 1));
+    };
+    fetchReleases(0)
+      .then(({ releases, repo }) => {
+        const isDl = (a) => /\.(dmg|zip)$/i.test(a.name || '') || /silva/i.test(a.name || '');
         const dmg = (rel) => (rel.assets || [])
-          .filter((a) => /\.(dmg|zip)$/i.test(a.name || ''))
+          .filter(isDl)
           .reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
         const total = releases.reduce((sum, rel) => sum + dmg(rel), 0);
         const latest = releases.length ? dmg(releases[0]) : 0;
@@ -70,7 +80,7 @@
         stats = {
           total: Math.max(total, saved ? saved.total : 0),
           latest,
-          stars: Number(repo.stargazers_count) || 0,
+          stars: repo && isFinite(repo.stargazers_count) ? Number(repo.stargazers_count) : (saved && isFinite(saved.stars) ? saved.stars : 0),
           assets,
           apps,
           dates
