@@ -88,7 +88,7 @@
 .hero h1 .w,.hero h1 .wi{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 .mac-stage{perspective:1800px;margin:34px auto 0;width:min(920px,92vw)}
 .mac{position:relative;transform-style:preserve-3d;transform:rotateX(4deg)}
-.mac-lid{position:relative;aspect-ratio:16/10.2;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-68deg);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.mac-lid{position:relative;aspect-ratio:16/10.2;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-68deg);transition:transform 2.8s cubic-bezier(.32,.72,0,1) .15s}
 .mac.is-open .mac-lid{transform:rotateX(0deg)}
 .mac-in,.mac-out{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px 18px 3px 3px}
 .mac-in{background:#12151e;border:1px solid rgba(180,200,255,.14);box-shadow:inset 0 1px 0 rgba(180,200,255,.14);padding:11px 11px 13px}
