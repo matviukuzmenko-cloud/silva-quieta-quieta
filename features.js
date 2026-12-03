@@ -9,12 +9,18 @@ else{const im=new Image();im.alt="";im.onload=()=>{s.appendChild(im);s.classList
 let init=function(){$("[data-slot]").forEach(slot);
 const io=new IntersectionObserver(es=>es.forEach(x=>{const el=x.target,on=x.isIntersecting;if(on&&el.classList.contains("feat-copy"))el.classList.add("in");$("video",el).forEach(v=>on?v.play().catch(()=>{}):v.pause())}),{threshold:.25});
 $(".feat-dev,.feat-copy").forEach(e=>io.observe(e))};
-/* scroll-scrubbed reveal: laptop glides in and its lid opens as you scroll (nuvo-style), eased with a lerp */
-function scrub(){const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;const ds=$(".feat-dev").map(el=>({el,lid:$(".mb-lid",el)[0],side:el.closest(".feat-a")?1:-1,cur:calm?1:0,tgt:1}));
+/* scroll-scrubbed reveal: the laptop glides in as you scroll, eased with a lerp (the lid opens separately, see openMacs) */
+function scrub(){const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;const ds=$(".feat-dev").map(el=>({el,side:el.closest(".feat-a")?1:-1,cur:calm?1:0,tgt:1}));
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-x,3);let run=false;
-const apply=d=>{const e=ease(d.cur),dx=innerWidth<=860?0:d.side*(1-e)*80,lid=ease(cl(d.cur/.85));d.el.style.opacity=cl(e*1.7);d.el.style.transform=`translate3d(${dx}px,${(1-e)*36}px,0) scale(${(.93+.07*e).toFixed(4)})`;d.lid.style.transform=`rotateX(${(-(1-lid)*86).toFixed(2)}deg)`};
+const apply=d=>{const e=ease(d.cur),dx=innerWidth<=860?0:d.side*(1-e)*80;d.el.style.opacity=cl(e*1.7);d.el.style.transform=`translate3d(${dx}px,${(1-e)*36}px,0) scale(${(.93+.07*e).toFixed(4)})`};
 const frame=()=>{let mv=false;ds.forEach(d=>{const diff=d.tgt-d.cur;if(Math.abs(diff)>.0004){d.cur+=diff*.09;mv=true}else d.cur=d.tgt;apply(d)});run=mv;if(mv)requestAnimationFrame(frame)};
 const upd=()=>{if(calm){ds.forEach(apply);return}const vh=innerHeight;ds.forEach(d=>{d.tgt=cl((vh*.98-d.el.getBoundingClientRect().top)/(vh*.6))});if(!run){run=true;requestAnimationFrame(frame)}};
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()}
-const _i=init;init=function(){_i();scrub()};
+/* every MacBook on the page (hero .mac + feature .mb): 3D lid opens once when it enters the viewport */
+function openMacs(){const ms=$(".mac,.mb");if(!ms.length)return;
+const open=m=>m.classList.add("is-open");
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){ms.forEach(open);return}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){requestAnimationFrame(()=>open(x.target));io.unobserve(x.target)}}),{threshold:.3});
+ms.forEach(m=>io.observe(m))}
+const _i=init;init=function(){_i();scrub();openMacs()};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();

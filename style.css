@@ -861,3 +861,61 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
   .tdock button { width: 46px; height: 46px; border-radius: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .tdock button, .tdock button i { transition: none; } .tdock button.bounce { animation: none; } }
+
+/* ───── Terra Mode: glass macOS window frame, cards, mini-comparison ───── */
+:root { --hair: var(--border); }
+.twin { position: relative; isolation: isolate; max-width: 1060px; margin: 0 auto; padding: 0 10px 10px; border-radius: 30px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--text) 11%, transparent), color-mix(in srgb, var(--text) 3%, transparent));
+  border: 1px solid var(--hair); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 16%, transparent), 0 0 0 1px color-mix(in srgb, var(--text) 3%, transparent), 0 40px 90px -30px rgba(0, 0, 0, .5), 0 0 80px -10px rgba(63, 155, 224, .28); }
+.twin::before { content: ""; position: absolute; inset: -30px -20px; z-index: -1; border-radius: 50px; pointer-events: none; opacity: .55; filter: blur(46px);
+  background: radial-gradient(60% 70% at 25% 20%, rgba(63, 155, 224, .38), transparent 70%), radial-gradient(50% 60% at 80% 85%, rgba(63, 181, 154, .28), transparent 70%); }
+.twin-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; min-height: 52px; padding: 0 6px 0 10px; }
+.twin-lights { display: flex; gap: 8px; }
+.twin-lights i { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--text) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); }
+.twin-lights i:nth-child(1) { background: #ff5f57; } .twin-lights i:nth-child(2) { background: #febc2e; } .twin-lights i:nth-child(3) { background: #28c840; }
+.twin-lights i { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
+.twin-title { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid var(--hair); }
+.twin-title svg { width: 8px; height: 12px; fill: currentColor; flex: none; }
+.twin-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.twin-ctl .tseg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid var(--hair); }
+.twin-ctl button { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; font: 600 12.5px/1 var(--font, inherit); color: var(--text); background: transparent; cursor: pointer; transition: background-color .2s var(--ease), color .2s, border-color .2s; }
+.twin-ctl button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.twin-ctl button:hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.twin-ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.twin-ctl .tseg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.twin-ctl .tbtn { border-color: var(--hair); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.twin .tdesk { max-width: none; margin: 0; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 12px 40px -12px rgba(0, 0, 0, .55); }
+
+.tcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1060px; margin: 28px auto 0; }
+.tcards article { background: var(--surface, var(--card)); border: 1px solid var(--hair); border-radius: 24px; padding: 28px 26px 30px; transition: transform .5s var(--out), border-color .5s; }
+.tcards article:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+.tcards h4 { font-size: 19px; font-weight: 600; letter-spacing: -.015em; margin-bottom: 8px; }
+.tcards p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.tcards p strong { color: var(--text); font-weight: 600; }
+
+.tvs { max-width: 1060px; margin: 16px auto 0; border: 1px solid var(--hair); border-radius: 24px; background: var(--surface, var(--card)); overflow: hidden; }
+.tvs-head { padding: 22px 28px 6px; }
+.tvs-head h3 { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+.tvs-head h3 span { color: var(--muted); font-weight: 500; margin: 0 4px; }
+.tvs table { width: 100%; border-collapse: collapse; }
+.tvs th, .tvs td { padding: 16px 28px; text-align: left; vertical-align: middle; font-size: 15px; border-top: 1px solid var(--hair); }
+.tvs thead th { border-top: 0; padding-top: 10px; padding-bottom: 12px; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.tvs tbody th { font-weight: 500; color: var(--text); width: 46%; }
+.tvs th.t, .tvs td.t { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.tvs thead th.t { color: var(--text); }
+.v { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
+.v svg { flex: none; width: 20px; height: 20px; padding: 4px; border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; box-shadow: inset 0 0 0 1px currentColor; }
+.v.yes { color: var(--text); } .v.yes svg { background: var(--text); color: var(--bg); box-shadow: none; }
+.v.lim, .v.no { color: var(--muted); font-weight: 500; }
+@media (max-width: 860px) {
+  .tcards { grid-template-columns: 1fr; }
+  .twin-bar { grid-template-columns: 1fr auto; }
+  .twin-title { display: none; }
+  .twin-ctl .lbl { display: none !important; }
+  .twin-ctl button { padding: 0 9px; }
+  .tvs th, .tvs td { padding: 14px 14px; font-size: 13.5px; }
+  .tvs-head { padding: 18px 16px 4px; }
+  .tvs tbody th { width: 44%; }
+}
