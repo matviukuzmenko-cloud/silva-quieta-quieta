@@ -888,10 +888,6 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 .twin-ctl .tbtn { border-color: var(--hair); background: color-mix(in srgb, var(--text) 6%, transparent); }
 .twin .tdesk { max-width: none; margin: 0; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 12px 40px -12px rgba(0, 0, 0, .55); }
 
-#terra .tlite { max-width: 1060px; margin: 34px auto 0; padding: 0; gap: 36px; }
-.tlite h4 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
-.tlite p { font-size: 14.5px; line-height: 1.5; }
-#terra .web-note { border: 0; background: none; padding: 0; margin-top: 22px; font-size: 13px; color: var(--muted); }
 .vt { display: flex; flex-direction: column; gap: 2px; }
 .vt small { font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.35; }
 .v { align-items: flex-start; }
@@ -923,3 +919,18 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 
 /* lazy rendering of the lower sections */
 #compare, #install, #updates, #details, #faq, .stats { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+
+/* Terra Mode: tidy area under the window */
+#terra .tlite { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1060px; margin: 28px auto 0; padding: 28px 0; border-bottom: 1px solid var(--hair); }
+#terra .tlite h4 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+#terra .tlite p { font-size: 14.5px; line-height: 1.5; }
+#terra .tnote { display: flex; justify-content: center; margin-top: 22px; }
+#terra .web-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--hair); font-size: 13px; line-height: 1.4; color: var(--muted); text-align: left; }
+#terra .web-pill svg { flex: none; }
+.tdesk-hint { position: absolute; left: 50%; bottom: 96px; z-index: 3; transform: translateX(-50%); max-width: 94%; white-space: nowrap; margin: 0; padding: 6px 16px; border-radius: 999px; text-align: center; font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,.92);
+  background: rgba(8, 36, 54, .42); border: 1px solid rgba(255,255,255,.18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+@media (max-width: 860px) {
+  #terra .tlite { grid-template-columns: 1fr; gap: 20px; }
+  .tdesk-hint { bottom: 84px; font-size: 11px; padding: 5px 10px; white-space: normal; }
+  #terra .web-pill { border-radius: 18px; }
+}
