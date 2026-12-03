@@ -24,17 +24,20 @@
 [data-slot].ok .mb-ph{display:none}
 .mb-base{position:relative;height:15px;width:105%;margin:-1px -2.5% 0;background:linear-gradient(#5b667a 0,#3d4656 14%,#2a313e 58%,#181d26);border-radius:1px 1px 22px 22px/1px 1px 14px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38)}
 .mb-base i{position:absolute;left:50%;top:0;width:15%;height:6px;transform:translateX(-50%);background:linear-gradient(#0d1118,#1b212b);border-radius:0 0 10px 10px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
-/* minor features row */
-.minor{max-width:1080px;margin:0 auto;padding:20px 22px 40px;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--hair,var(--border))}
-.minor article{padding:30px 28px}
-.minor article+article{border-left:1px solid var(--hair,var(--border))}
-.minor h4{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
-.minor p{font-size:15px;line-height:1.45;color:var(--muted)}.minor p strong{color:var(--text);font-weight:600}
-.minor-wrap{max-width:1080px;margin:0 auto;padding:0 22px}.minor-wrap .minor{padding:0;border-block:1px solid var(--hair,var(--border))}
+/* minor features: three quiet cards */
+.minor-wrap{max-width:1180px;margin:0 auto;padding:0 22px 40px}
+.minor{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;border:0}
+.minor article{background:var(--surface,var(--card));border:1px solid var(--border);border-radius:24px;padding:30px 28px 32px;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .5s}
+.minor article:hover{transform:translateY(-4px);border-color:var(--border-strong,var(--border))}
+.minor article+article{border-left:1px solid var(--border)}
+.mi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);margin-bottom:20px;box-shadow:0 0 0 1px var(--border) inset}
+.mi svg{width:24px;height:24px}
+.minor h4{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
+.minor p{font-size:15.5px;line-height:1.5;color:var(--muted)}.minor p strong{color:var(--text);font-weight:600}
 @media(max-width:860px){
  .feat-sec{min-height:0;padding-block:56px}
  .feat-grid,.feat-b .feat-grid{grid-template-columns:minmax(0,1fr);gap:36px}
  .feat-b .feat-dev{order:0}
- .minor{grid-template-columns:1fr}.minor article+article{border-left:0;border-top:1px solid var(--hair,var(--border))}
+ .minor{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.feat-copy,.feat-dev{opacity:1!important;transform:none!important;transition:none}.mb-lid{transform:none!important}}

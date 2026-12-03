@@ -48,9 +48,9 @@
     if (stats && stats.t && Date.now() - stats.t < 300000) return; // 5-min cache
     const get = (url) => fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
-    Promise.all([get(GH_API + '/releases?per_page=100'), get(GH_API)])
+    Promise.all([get(GH_API + '/releases?per_page=100'), get(GH_API).catch(() => null)])
       .then(([releases, repo]) => {
-        if (!Array.isArray(releases) || !repo) return;
+        if (!Array.isArray(releases)) return;
         const dmg = (rel) => (rel.assets || [])
           .filter((a) => /\.(dmg|zip)$/i.test(a.name || ''))
           .reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
@@ -71,7 +71,7 @@
         stats = {
           total: Math.max(total, saved ? saved.total : 0),
           latest,
-          stars: Number(repo.stargazers_count) || 0,
+          stars: repo ? (Number(repo.stargazers_count) || 0) : (saved ? saved.stars : 0),
           assets,
           apps,
           dates
