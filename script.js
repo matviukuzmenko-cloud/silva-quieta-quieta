@@ -41,7 +41,7 @@
     } catch (e) {}
     return null;
   }
-  function loadStats() {
+  function loadStats() { return;
     if (!window.fetch || !$('.js-dl-total, .js-stars, [data-asset], [data-app], [data-adate]')) return;
     stats = readCache();
     renderStats();
