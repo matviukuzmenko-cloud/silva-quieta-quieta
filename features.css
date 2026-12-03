@@ -30,6 +30,10 @@
 .minor{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding:28px 0 0;border:0}
 .minor h4{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
 .minor p{font-size:14.5px;line-height:1.5;color:var(--muted)}
+/* compact gap under the "Возможности" heading */
+#features .feat-head{margin-bottom:32px}
+#features .feat-head h2{margin-bottom:0}
+#features .feat-head+.feat-sec{min-height:0;padding-top:0}
 @media(max-width:860px){
  .feat-sec{min-height:0;padding-block:56px}
  .feat-grid,.feat-b .feat-grid{grid-template-columns:minmax(0,1fr);gap:36px}

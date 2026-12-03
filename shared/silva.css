@@ -113,4 +113,5 @@
 :root[data-theme=dark] .xcmp{--cx-dim:rgba(255,255,255,.55);--cx-on:#ffffff;--cx-bg:rgba(255,255,255,.04)}
 :root[data-preset=alabaster] .xcmp{--cx-dim:rgba(0,0,0,.55);--cx-on:#000;--cx-bg:rgba(0,0,0,.04)}
 .xcmp th.col,.xcmp td.col{opacity:1;color:var(--cx-dim);font-weight:500;transition:color .3s,background-color .3s}
-#c1:checked~table .c1,#c2:checked~table .c2,#c3:checked~table .c3{opacity:1;color:var(--cx-on);font-weight:700;background:var(--cx-bg)}
+/* Quieta is always bright; the picked tab adds its own column (c1 tab = Quieta only, c2 = + macOS, c3 = + IconSpace) */
+.xcmp .col.c1,#c1:checked~table .c1,#c2:checked~table .c2,#c3:checked~table .c3{color:var(--cx-on);font-weight:700;background:var(--cx-bg)}
