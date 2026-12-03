@@ -25,24 +25,15 @@
 [data-slot].ok .mb-ph{display:none}
 .mb-base{position:relative;height:15px;width:105%;margin:-1px -2.5% 0;background:linear-gradient(#232838 0,#1a1e2b 22%,#12151e 100%);border-radius:1px 1px 22px 22px/1px 1px 14px 14px;box-shadow:inset 0 1px 0 rgba(180,200,255,.14),inset 0 0 0 1px rgba(180,200,255,.14)}
 .mb-base i{position:absolute;left:50%;top:0;width:15%;height:6px;transform:translateX(-50%);background:linear-gradient(#0a0c12,#171b26);border-radius:0 0 10px 10px;box-shadow:inset 0 -1px 0 rgba(180,200,255,.14)}
-/* minor features: three quiet cards */
+/* minor features: compact text row, no cards */
 .minor-wrap{max-width:1180px;margin:0 auto;padding:0 22px 40px}
-.minor{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;border:0}
-.minor article{background:var(--surface,var(--card));border:1px solid var(--border);border-radius:24px;padding:30px 28px 32px;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .5s}
-.minor article:hover{transform:translateY(-4px);border-color:var(--border-strong,var(--border))}
-.minor article+article{border-left:1px solid var(--border)}
-.mi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);margin-bottom:20px;box-shadow:0 0 0 1px var(--border) inset}
-.mi svg{width:24px;height:24px}
-.minor h4{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
-.minor p{font-size:15.5px;line-height:1.5;color:var(--muted)}.minor p strong{color:var(--text);font-weight:600}
-/* compact gap under the "Возможности" heading */
-#features .feat-head{margin-bottom:28px}
-#features .feat-head h2{margin-bottom:0}
-#features .feat-head+.feat-sec{min-height:0;padding-top:0}
+.minor{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding:28px 0 0;border:0}
+.minor h4{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+.minor p{font-size:14.5px;line-height:1.5;color:var(--muted)}
 @media(max-width:860px){
  .feat-sec{min-height:0;padding-block:56px}
  .feat-grid,.feat-b .feat-grid{grid-template-columns:minmax(0,1fr);gap:36px}
  .feat-b .feat-dev{order:0}
- .minor{grid-template-columns:1fr}
+ .minor{grid-template-columns:1fr;gap:22px}
 }
 @media(prefers-reduced-motion:reduce){.feat-copy,.feat-dev{opacity:1!important;transform:none!important;transition:none}.mb-lid{transform:none!important;transition:none}}
