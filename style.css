@@ -939,12 +939,21 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 #terra { margin-top: 120px; padding-top: 96px; }
 @media (max-width: 860px) { #terra { margin-top: 64px; padding-top: 56px; } }
 
-/* Features: slightly smaller laptops + clearer heading hierarchy */
-@media (min-width: 1101px) {
-  #features .feat-grid { display: grid; align-items: center; gap: 64px; max-width: 1380px; margin-inline: auto; padding-inline: 56px; grid-template-columns: minmax(280px, 360px) 1fr; }
-  #features .feat-b .feat-grid { grid-template-columns: 1fr minmax(280px, 360px); }
-  #features .feat-b .feat-copy { justify-self: center; }
-  #features .feat-dev { width: 100%; max-width: 960px; min-width: 0; }
+/* Features: big laptop that fits the screen, text centred in its column */
+@media (min-width: 1280px) {
+  #features .feat-sec { width: 100%; max-width: 1480px; margin-inline: auto; }
+  #features .feat-grid { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: 64px; display: grid; align-items: center; gap: 64px; grid-template-columns: 1fr 780px; }
+  #features .feat-b .feat-grid { grid-template-columns: 780px 1fr; }
+  #features .feat-copy { max-width: 380px; width: 100%; justify-self: center; margin: 0; }
+  #features .feat-dev { width: 100% !important; max-width: 780px !important; min-width: 0; margin: 0 !important; }
+  #features .feat-dev .mac-stage { width: 100%; max-width: 780px; margin: 0; }
+}
+/* 861-1279px: stack, laptop on top of the text's full width */
+@media (min-width: 861px) and (max-width: 1279px) {
+  #features .feat-grid, #features .feat-b .feat-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-inline: 32px; }
+  #features .feat-copy { max-width: 560px; justify-self: center; }
+  #features .feat-dev { width: 100%; max-width: 780px; margin-inline: auto; }
+  #features .feat-b .feat-dev { order: 0; }
 }
 #features .feat-head h2 { font-size: clamp(2.5rem, 4.4vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; }
 #features .feat-copy h3 { font-size: clamp(1.75rem, 2.8vw, 2.3rem); }
