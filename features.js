@@ -20,11 +20,12 @@ const apply=d=>{const e=ease(d.cur),dx=innerWidth<=860?0:d.side*(1-e)*80;d.el.st
 const frame=()=>{let mv=false;ds.forEach(d=>{const diff=d.tgt-d.cur;if(Math.abs(diff)>.0004){d.cur+=diff*.09;mv=true}else d.cur=d.tgt;apply(d)});run=mv;if(mv)requestAnimationFrame(frame)};
 const upd=()=>{if(calm){ds.forEach(apply);return}const vh=innerHeight;ds.forEach(d=>{d.tgt=cl((vh*.98-d.el.getBoundingClientRect().top)/(vh*.6))});if(!run){run=true;requestAnimationFrame(frame)}};
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()}
-/* every MacBook on the page (hero .mac + feature .mb): 3D lid opens once when it enters the viewport */
-function openMacs(){const ms=$(".mac,.mb");if(!ms.length)return;
+/* every MacBook (.mac-stage): the 3D lid opens once */
+function openMacs(){const ms=$(".mac-stage");if(!ms.length)return;
 const open=m=>m.classList.add("is-open");
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){ms.forEach(open);return}
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){requestAnimationFrame(()=>open(x.target));io.unobserve(x.target)}}),{threshold:.3});
-ms.forEach(m=>io.observe(m))}
+/* hero: open 400 ms after load; the others: once, when they scroll into view */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);requestAnimationFrame(()=>open(x.target))}}),{threshold:.3});
+ms.forEach(m=>{if(m.closest(".hero")){setTimeout(()=>open(m),400)}else io.observe(m)})}
 const _i=init;init=function(){_i();scrub();openMacs()};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();
