@@ -941,7 +941,10 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 
 /* Features: slightly smaller laptops + clearer heading hierarchy */
 @media (min-width: 1101px) {
-  #features .feat-dev { width: 52vw; min-width: 700px; max-width: 760px; justify-self: center; }
+  #features .feat-grid { display: grid; align-items: center; gap: 64px; max-width: 1380px; margin-inline: auto; padding-inline: 56px; grid-template-columns: minmax(280px, 360px) 1fr; }
+  #features .feat-b .feat-grid { grid-template-columns: 1fr minmax(280px, 360px); }
+  #features .feat-b .feat-copy { justify-self: center; }
+  #features .feat-dev { width: 100%; max-width: 960px; min-width: 0; }
 }
 #features .feat-head h2 { font-size: clamp(2.5rem, 4.4vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; }
 #features .feat-copy h3 { font-size: clamp(1.75rem, 2.8vw, 2.3rem); }
