@@ -938,3 +938,10 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 /* air between hero MacBook and Terra Mode */
 #terra { margin-top: 120px; padding-top: 96px; }
 @media (max-width: 860px) { #terra { margin-top: 64px; padding-top: 56px; } }
+
+/* Features: slightly smaller laptops + clearer heading hierarchy */
+@media (min-width: 1101px) {
+  #features .feat-dev { width: 52vw; min-width: 700px; max-width: 760px; justify-self: center; }
+}
+#features .feat-head h2 { font-size: clamp(2.5rem, 4.4vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; }
+#features .feat-copy h3 { font-size: clamp(1.75rem, 2.8vw, 2.3rem); }
