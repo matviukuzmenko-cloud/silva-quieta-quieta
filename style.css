@@ -934,3 +934,7 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
   .tdesk-hint { bottom: 84px; font-size: 11px; padding: 5px 10px; white-space: normal; }
   #terra .web-pill { border-radius: 18px; }
 }
+
+/* air between hero MacBook and Terra Mode */
+#terra { margin-top: 120px; padding-top: 96px; }
+@media (max-width: 860px) { #terra { margin-top: 64px; padding-top: 56px; } }

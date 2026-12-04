@@ -1,7 +1,7 @@
 /* Silva shared core — wave theme transitions, ecosystem switcher, slide-in MacBooks. No frameworks. */
 (()=>{
 const PRESETS=[["alabaster","Alabaster Light","#f5f5f7"],["obsidian","Obsidian Black","#000"],["forest","Deep Forest","#0c2f20"],["ocean","Midnight Ocean","#0b2a50"],["amber","Sunset Amber","#8a3b0a"],["slate","Slate Mono","#48484a"]];
-const SITES=[["hub","Hub","https://silvaquieta.com","macOS · iOS"],["quieta","Quieta","https://quieta.silvaquieta.com","macOS"],["orbo","Orbo","https://orbo.silvaquieta.com","iOS"],["memo","Memo","https://memo.silvaquieta.com","macOS"],["arca","Arca","https://arca.silvaquieta.com","macOS"]];
+const SITES=[["hub","Hub","https://silvaquieta.com","macOS, iOS"],["quieta","Quieta","https://quieta.silvaquieta.com","macOS"],["orbo","Orbo","https://orbo.silvaquieta.com","iOS"],["memo","Memo","https://memo.silvaquieta.com","macOS"],["arca","Arca","https://arca.silvaquieta.com","macOS"]];
 const K="silva-preset",root=document.documentElement,$=(s,c=document)=>[...c.querySelectorAll(s)];
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;

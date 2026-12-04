@@ -1,9 +1,9 @@
 /* Features: zig-zag presentation sections with sliding MacBook Pro */
 #features{padding-inline:0;max-width:none;overflow-x:clip}
-#features .feat-head{max-width:1180px;margin:0 auto;padding:0 22px}
+#features .feat-head{max-width:1360px;margin:0 auto;padding:0 22px}
 .feat-sec{min-height:75vh;padding-block:80px;display:flex;align-items:center;overflow-x:clip}
-.feat-grid{width:100%;max-width:1180px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
-.feat-b .feat-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.feat-grid{width:100%;max-width:1360px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:64px;align-items:center}
+.feat-b .feat-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .feat-b .feat-dev{order:-1}
 .feat-copy h3{font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-bottom:18px}
 .feat-copy p{font-size:clamp(17px,1.7vw,21px);line-height:1.4;color:var(--muted);max-width:30em}

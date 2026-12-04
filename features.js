@@ -24,8 +24,8 @@ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd
 function openMacs(){const ms=$(".mac-stage");if(!ms.length)return;
 const open=m=>m.classList.add("is-open");
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){ms.forEach(open);return}
-/* hero: open 400 ms after load; the others: once, when they scroll into view */
+/* hero: opens on load (CSS holds it closed for .35s); the others: once, when they scroll into view */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);requestAnimationFrame(()=>open(x.target))}}),{threshold:.3});
-ms.forEach(m=>{if(m.closest(".hero")){setTimeout(()=>open(m),400)}else io.observe(m)})}
+ms.forEach(m=>{if(m.closest(".hero")){requestAnimationFrame(()=>requestAnimationFrame(()=>open(m)))}else io.observe(m)})}
 const _i=init;init=function(){_i();scrub();openMacs()};
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();
