@@ -2,7 +2,7 @@
 (()=>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-const REPOS=["matviikuzmenko-cloud/silva-quieta","matviukuzmenko-cloud/silva-quieta"],KEY="silva-gh-v4",TTL=300000;
+const REPOS=["matviukuzmenko-cloud/silva-quieta"],KEY="silva-gh-v5",TTL=300000;
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const lang=()=>document.documentElement.lang==="en"?"en":"ru";
 let S=null;

@@ -8,7 +8,7 @@
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
 
-  const GH_REPO = 'matviikuzmenko-cloud/silva-quieta';
+  const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
   const CACHE_KEY = 'silva-gh-stats-v2';
   let stats = null;
