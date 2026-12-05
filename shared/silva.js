@@ -2,7 +2,7 @@
 (()=>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-const REPOS=["matviukuzmenko-cloud/silva-quieta"],KEY="silva-gh-v5",TTL=300000;
+const REPOS=["matviukuzmenko-cloud/silva-quieta"],KEY="silva-gh-v6",TTL=300000;
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const lang=()=>document.documentElement.lang==="en"?"en":"ru";
 let S=null;
@@ -39,21 +39,29 @@ async function releases(){
   let err;for(const r of REPOS){API="https://api.github.com/repos/"+r;
     try{let all=[];for(let p=1;p<=5;p++){const x=await getJSON(API+"/releases?per_page=100&page="+p);if(!Array.isArray(x))throw 0;all=all.concat(x);if(x.length<100)break}return all}catch(e){err=e}}
   throw err}
-function build(rel,repo,old){
-  const isPkg=a=>/\.dmg$/i.test(a.name||"");
-  const apps={quieta:0,memo:0,arca:0},assets={},dates={};let total=0;
-  rel.forEach(r=>(r.assets||[]).forEach(a=>{const n=+a.download_count||0;assets[a.name]=(assets[a.name]||0)+n;if(a.created_at)dates[a.name]=a.created_at;
-    if(isPkg(a)){total+=n;apps[/memo/i.test(a.name)?"memo":/arca/i.test(a.name)?"arca":"quieta"]+=n}}));
-  return{total:Math.max(total,old?old.total:0),stars:repo?(+repo.stargazers_count||0):(old?old.stars:0),apps,assets,dates,t:Date.now()}}
+const STATS_URL="https://silvaquieta.com/stats.json",REPO_API="https://api.github.com/repos/matviukuzmenko-cloud/silva-quieta";
+const PFX={quieta:"Silva-Quieta-",memo:"Silva-Memo-",arca:"Silva-Arca-"};
+const num=x=>x!==null&&x!==""&&Number.isFinite(+x);
+const okStats=d=>!!d&&num(d.total)&&num(d.stars)&&["quieta","memo","arca"].every(k=>num(d[k]));
+function fromState(d,old){return{total:+d.total,stars:+d.stars,apps:{quieta:+d.quieta,memo:+d.memo,arca:+d.arca},assets:d.assets||(old&&old.assets)||{},dates:d.dates||(old&&old.dates)||{},t:Date.now()}}
+async function fromFile(){const d=await getJSON(STATS_URL+"?t="+Math.floor(Date.now()/300000)*300000);if(!okStats(d))throw new Error("bad stats.json");return d}
+async function fromApi(){
+  let all=[];for(let p=1;p<=5;p++){const x=await getJSON(REPO_API+"/releases?per_page=100&page="+p);if(!Array.isArray(x))throw new Error("bad releases");all=all.concat(x);if(x.length<100)break}
+  const repo=await getJSON(REPO_API).catch(()=>null);
+  const d={quieta:0,memo:0,arca:0,assets:{},dates:{}};
+  all.forEach(r=>{if(r.draft)return;(r.assets||[]).forEach(a=>{const n=+a.download_count||0,nm=a.name||"";d.assets[nm]=(d.assets[nm]||0)+n;if(a.created_at)d.dates[nm]=a.created_at;if(!/\.dmg$/i.test(nm))return;for(const k in PFX)if(nm.startsWith(PFX[k]))d[k]+=n})});
+  d.total=d.quieta+d.memo+d.arca;d.stars=repo?(+repo.stargazers_count||0):(S?S.stars:0);return d}
 async function load(){
   if(document.readyState==="loading"){await new Promise(r=>addEventListener("DOMContentLoaded",r))}
   if(!$("[data-drum],.js-dl-total,.js-stars,[data-app],[data-asset]"))return;
   S=read();paint();
   if(S&&S.t&&Date.now()-S.t<TTL)return;
-  try{const rel=await releases();const repo=await getJSON(API).catch(()=>null);S=build(rel,repo,S);ls.set(KEY,JSON.stringify(S));paint()}
-  catch(e){console.warn("[silva] GitHub stats unavailable (rate limit or offline):",e);
-    if(!S){const seed=$("[data-drum]");if(seed&&seed.dataset.seed){if(+seed.dataset.seed>0){S={total:+seed.dataset.seed,stars:0,apps:{},assets:{},dates:{},t:0};paint()}}}}
+  let d=null;
+  try{d=await fromFile()}catch(e){try{d=await fromApi()}catch(e2){console.warn("[silva] stats unavailable:",e2)}}
+  if(d){S=fromState(d,S);ls.set(KEY,JSON.stringify(S));paint()}
+  else if(!S){const seed=$("[data-drum]");if(seed&&+seed.dataset.seed>0){S={total:+seed.dataset.seed,stars:0,apps:{},assets:{},dates:{},t:0};paint()}}
 }
+
 /* ---------- nav pill ---------- */
 function pill(){const m=$("#menu");if(!m)return;const as=$$("a[href^='#']",m);if(!as.length)return;
   const p=document.createElement("i");p.className="pill";m.prepend(p);let cur=null;
