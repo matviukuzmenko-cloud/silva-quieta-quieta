@@ -1,17 +1,45 @@
-/* Features: slide-in on scroll + slots for your screenshots/videos in assets/ */
-(()=>{
-const $=(s,c=document)=>[...c.querySelectorAll(s)];
-function slot(s){const n=s.dataset.slot,ex=(s.dataset.ext||"mp4,png").split(",");
-const next=i=>{if(i>=ex.length)return;const e=ex[i],u=`assets/shot-${n}.${e}`;
-if(e==="mp4"){const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.setAttribute("muted","");v.setAttribute("playsinline","");
-v.onloadeddata=()=>{s.appendChild(v);s.classList.add("ok");if(s.closest(".feat-dev.in"))v.play().catch(()=>{})};v.onerror=()=>next(i+1);v.src=u}
-else{const im=new Image();im.alt="";im.loading="lazy";im.decoding="async";im.onload=()=>s.classList.add("ok");im.onerror=()=>{im.remove();next(i+1)};s.appendChild(im);im.src=u}};next(0)}
-/* autoplaying <video> (hero): pause while off-screen, play again when it returns */
-function lazyVideos(){const vs=$("video[autoplay]");if(!vs.length||!("IntersectionObserver" in window))return;
-const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px 0px",threshold:0});
-vs.forEach(v=>io.observe(v))}
-let init=function(){$("[data-slot]").forEach(slot);lazyVideos();
-const io=new IntersectionObserver(es=>es.forEach(x=>{const el=x.target,on=x.isIntersecting;if(on)el.classList.add("in");$("video",el).forEach(v=>on?v.play().catch(()=>{}):v.pause())}),{threshold:.15});
-$(".feat-dev,.feat-copy").forEach(e=>io.observe(e))};
+(() => {
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const videos = all('video[autoplay]');
+  const reveals = all('.story-card.feat-media, #features .feat-device, #features .feat-copy');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroStage = document.querySelector('.hero-mac-stage');
+  const heroBody = heroStage && heroStage.querySelector('.mac-body');
 
-document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();
+  if (heroStage && heroBody && !reducedMotion) {
+    heroStage.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const bounds = heroStage.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      heroBody.style.setProperty('--hero-rotate-x', `${-y * 2.4}deg`);
+      heroBody.style.setProperty('--hero-rotate-y', `${x * 4.5}deg`);
+    });
+    heroStage.addEventListener('pointerleave', () => {
+      heroBody.style.setProperty('--hero-rotate-x', '0deg');
+      heroBody.style.setProperty('--hero-rotate-y', '0deg');
+    });
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach((element) => element.classList.add('in'));
+    videos.forEach((video) => video.play().catch(() => {}));
+    return;
+  }
+
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { rootMargin: '120px 0px', threshold: 0 });
+  videos.forEach((video) => videoObserver.observe(video));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach((element) => revealObserver.observe(element));
+})();

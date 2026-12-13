@@ -150,6 +150,60 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const downloadToast = $('#download-toast');
+  const downloadPath = '/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg';
+  const shimmerTimers = new WeakMap();
+  let toastTimer = 0;
+  let toastHideTimer = 0;
+  $$('a[href]').forEach((link) => {
+    if (new URL(link.href, location.href).pathname.endsWith(downloadPath)) {
+      link.classList.add('download-trigger');
+    }
+  });
+  const showDownloadToast = () => {
+    if (!downloadToast) return;
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastHideTimer);
+    downloadToast.classList.remove('is-visible', 'is-progressing');
+    downloadToast.hidden = false;
+    void downloadToast.offsetWidth;
+    requestAnimationFrame(() => downloadToast.classList.add('is-visible', 'is-progressing'));
+    toastTimer = window.setTimeout(() => {
+      downloadToast.classList.remove('is-visible', 'is-progressing');
+      toastHideTimer = window.setTimeout(() => { downloadToast.hidden = true; }, 350);
+    }, 4000);
+  };
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target && link.target !== '_self') return;
+    const url = new URL(link.href, location.href);
+    if (!url.pathname.endsWith(downloadPath)) return;
+    showDownloadToast();
+    if (link.matches('.btn, .download-cta')) {
+      window.clearTimeout(shimmerTimers.get(link));
+      link.classList.remove('is-shimmering');
+      void link.offsetWidth;
+      link.classList.add('is-shimmering');
+      shimmerTimers.set(link, window.setTimeout(() => link.classList.remove('is-shimmering'), 950));
+    }
+  });
+  const bugReportForm = $('#bug-report-form');
+  if (bugReportForm) {
+    const submitButton = $('#report-submit-button', bugReportForm);
+    const submitStatus = $('#report-submit-status', bugReportForm);
+    bugReportForm.addEventListener('submit', () => {
+      if (submitButton) submitButton.disabled = true;
+      if (submitStatus) submitStatus.hidden = false;
+      bugReportForm.setAttribute('aria-busy', 'true');
+    });
+    window.addEventListener('pageshow', () => {
+      if (submitButton) submitButton.disabled = false;
+      if (submitStatus) submitStatus.hidden = true;
+      bugReportForm.removeAttribute('aria-busy');
+    });
+  }
   const samePage = (u) => {
     const clean = (p) => p.replace(/index\.html$/, '').replace(/\/+$/, '');
     return u.origin === location.origin && clean(u.pathname) === clean(location.pathname);

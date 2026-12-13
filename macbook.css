@@ -1,43 +1,102 @@
-/* ───────── MacBook Midnight: real 3D scene ─────────
-   .mac-stage (perspective) > .mac-body (preserve-3d) > .mac-lid (hinge, 2 faces) + .mac-base (deck + front edge)
-   Always in the open, working state (no 3D lid animation). */
-.mac-stage{
-  --mw:100cqw;                         /* laptop width */
-  --hl:calc(var(--mw) * .636);         /* lid height = deck depth */
-  --mid:#12151e; --bevel:rgba(180,200,255,.14);
-  position:relative;width:100%;
-  
+.hero-showcase{
+  max-width:1000px;
+  margin:44px auto 0;
+  perspective:1600px;
+  animation:hero-showcase-in 1.05s cubic-bezier(.22,1,.36,1) 1.25s both;
 }
-.hero .mac-stage{--mw:min(920px,92vw);width:var(--mw);margin:56px auto 0}
-.feat-dev{container-type:inline-size}
-.feat-dev .mac-stage{filter:drop-shadow(0 30px 40px rgba(0,0,0,.28))}
-.mac-body{position:relative;transform-style:preserve-3d}
-
-/* lid: hinge on the bottom edge */
-.mac-lid{position:relative;aspect-ratio:16/10.2}   /* always open: no 3D hinge, no rotateX */
-.mac-lid-back,.mac-lid-front{position:absolute;inset:0;border-radius:18px 18px 3px 3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-
-/* outside of the lid: anodised Midnight aluminium + Silva tree */
-.mac-lid-back{display:none;
-  background:linear-gradient(145deg,#1b2030 0%,#0e111a 100%);
-  box-shadow:inset 0 0 0 1px var(--bevel),inset 0 1px 0 rgba(180,200,255,.22),inset 0 -1px 0 rgba(0,0,0,.5)}
-.mac-lid-back svg{width:clamp(22px,5%,46px);height:auto;fill:#fff;opacity:.88;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
-
-/* inside: thin black display frame, notch, live screen */
-.mac-lid-front{background:#05060a;padding:1.2% 1.2% 1.5%;box-shadow:inset 0 0 0 1px var(--bevel),inset 0 1px 0 rgba(180,200,255,.2)}
-.mac-screen{position:relative;width:100%;height:100%;border-radius:7px;overflow:hidden;background:var(--scene,#0c0d10)}
-.mac-screen video,.mac-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.mac-screen .notch{position:absolute;top:0;left:50%;width:11%;height:3.2%;min-height:6px;transform:translateX(-50%);background:#05060a;border-radius:0 0 8px 8px;z-index:3}
-.screen-wake{display:none}
-.mb-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(90% 80% at 30% 0%,#1a1d26,#07080b);color:#8b90a0;font-size:13px;text-align:center}
-.mb-ph b{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:#c8ccd8;background:rgba(255,255,255,.07);padding:5px 11px;border-radius:8px}
-[data-slot].ok .mb-ph{display:none}
-
-/* base: one thin Midnight aluminium strip, 3% wider than the lid, with a finger notch */
+.mac-stage.hero-mac-stage{
+  position:relative;
+  width:min(920px,92vw);
+  margin:0 auto;
+  filter:drop-shadow(0 40px 65px rgba(0,0,0,.26));
+}
+.mac-body{
+  position:relative;
+  transform-style:preserve-3d;
+}
+.hero-mac-stage .mac-body{
+  transform:perspective(1600px) rotateX(var(--hero-rotate-x,0deg)) rotateY(var(--hero-rotate-y,0deg));
+  transition:transform .48s cubic-bezier(.22,1,.36,1);
+}
+.mac-lid{position:relative;width:100%;aspect-ratio:16/10.2}
+.mac-lid-front{
+  position:absolute;
+  inset:0;
+  padding:1.2% 1.2% 1.5%;
+  border:1px solid rgba(180,200,255,.14);
+  border-radius:18px 18px 3px 3px;
+  background:#05060a;
+  box-shadow:inset 0 0 0 1px rgba(180,200,255,.14),inset 0 1px 0 rgba(180,200,255,.2);
+}
+.mac-screen{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:7px;
+  background:#0c0d10;
+}
+.hero-wallpaper-video{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 55%;
+}
+.mac-screen::after{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:linear-gradient(132deg,rgba(255,255,255,.12),transparent 22%,transparent 72%,rgba(255,255,255,.035));
+  content:"";
+  pointer-events:none;
+}
+.notch{
+  position:absolute;
+  z-index:3;
+  top:0;
+  left:50%;
+  width:11%;
+  height:3.2%;
+  min-height:6px;
+  transform:translateX(-50%);
+  border-radius:0 0 8px 8px;
+  background:#05060a;
+}
 .mac-base{position:relative;height:14px}
-.mac-front{position:absolute;left:-3%;width:106%;top:0;height:100%;border-radius:0 0 14px 14px;
+.mac-front{
+  position:absolute;
+  top:0;
+  left:-3%;
+  width:106%;
+  height:100%;
+  border-radius:0 0 14px 14px;
   background:linear-gradient(#2a3042,#151926 45%,#0e111a);
-  box-shadow:inset 0 1px 0 rgba(180,200,255,.22),inset 0 0 0 1px var(--bevel),0 28px 60px -12px rgba(0,0,0,.45),0 10px 22px -10px rgba(0,0,0,.5)}
-.mac-front i{position:absolute;left:50%;top:0;width:84px;max-width:30%;height:5px;transform:translateX(-50%);border-radius:0 0 5px 5px;
-  background:linear-gradient(#05060a,#141824);box-shadow:inset 0 -1px 0 rgba(180,200,255,.14)}
-
+  box-shadow:inset 0 1px 0 rgba(180,200,255,.22),inset 0 0 0 1px rgba(180,200,255,.14),0 28px 60px -12px rgba(0,0,0,.45),0 10px 22px -10px rgba(0,0,0,.5);
+}
+.mac-front i{
+  position:absolute;
+  top:0;
+  left:50%;
+  width:84px;
+  max-width:30%;
+  height:5px;
+  transform:translateX(-50%);
+  border-radius:0 0 5px 5px;
+  background:linear-gradient(#05060a,#141824);
+  box-shadow:inset 0 -1px 0 rgba(180,200,255,.14);
+}
+@keyframes hero-showcase-in{
+  from{opacity:0;transform:translateY(38px) scale(.96);filter:blur(12px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(max-width:640px){
+  .hero-showcase{margin-top:30px}
+  .mac-stage.hero-mac-stage{width:92vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-showcase{animation:none;opacity:1;transform:none;filter:none}
+  .hero-mac-stage .mac-body{transform:none;transition:none}
+}

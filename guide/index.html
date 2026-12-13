@@ -11,11 +11,11 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
   <script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('sq-lang');t=localStorage.getItem('sq-theme')}catch(e){}if(l!=='ru'&&l!=='en')l=/^en/i.test(navigator.language||'')?'en':'ru';if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.lang=l;d.setAttribute('data-theme',t);d.classList.add('js');var e=document.querySelector('title');if(e&&e.getAttribute('data-'+l))document.title=e.getAttribute('data-'+l)})();</script>
-  <link rel="stylesheet" href="../style.css?v=4">
+  <link rel="stylesheet" href="../style.css?v=15">
   <link rel="stylesheet" href="../shared/theme.css?v=3">
-  <link rel="stylesheet" href="../features.css?v=3">
+  <link rel="stylesheet" href="../features.css?v=7">
   <link rel="stylesheet" href="../shared/silva.css?v=3">
-  <link rel="stylesheet" href="../macbook.css?v=3">
+  <link rel="stylesheet" href="../macbook.css?v=7">
   <link rel="stylesheet" href="../docs.css?v=2">
   <script src="../shared/core.js?v=3"></script>
 </head>
@@ -56,12 +56,10 @@
             <h3><span class="ru">Установка и первый запуск</span><span class="en">Install and first launch</span></h3>
           </div>
           <div class="doc-step-copy">
-            <p><span class="ru">Для Silva Quieta 2.2.0 требуется macOS 13 Ventura или новее. Текущий .dmg подписан, но ещё не нотариально заверен Apple, поэтому Gatekeeper может показать предупреждение при первом запуске. Это предупреждение нельзя заранее отключить; ниже — безопасный способ разрешить запуск именно скачанного вами приложения.</span><span class="en">Silva Quieta 2.2.0 requires macOS 13 Ventura or later. The current .dmg is signed but not yet notarized by Apple, so Gatekeeper may show a warning on first launch. The warning cannot be prevented in advance; below is the safe way to allow the app you downloaded.</span></p>
+            <p><span class="ru">Silva Quieta 2.2.0 работает на macOS 13 Ventura и новее. Приложение подписано и нотариально заверено Apple, поэтому macOS может автоматически проверить его при первом запуске. Скачивайте установщик только с официальной страницы релиза.</span><span class="en">Silva Quieta 2.2.0 requires macOS 13 Ventura or later. The app is signed and notarized by Apple, so macOS can verify it automatically on first launch. Download the installer only from the official release page.</span></p>
             <ol class="plain">
-              <li><span class="ru">Скачайте <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg">Silva-Quieta-2.2.0.dmg</a> и откройте файл из папки «Загрузки».</span><span class="en">Download <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg">Silva-Quieta-2.2.0.dmg</a> and open it from Downloads.</span></li>
-              <li><span class="ru">Перетащите Silva Quieta в папку «Программы», затем извлеките образ диска в Finder.</span><span class="en">Drag Silva Quieta to Applications, then eject the disk image in Finder.</span></li>
-              <li><span class="ru">Если появится предупреждение Gatekeeper, сначала убедитесь, что приложение скачано с официальной страницы релиза Silva Quieta. В Finder нажмите по приложению правой кнопкой мыши (или Control-клик), выберите «Открыть» и подтвердите действие в диалоге macOS.</span><span class="en">If Gatekeeper shows a warning, first make sure the app came from the official Silva Quieta release page. In Finder, right-click (or Control-click) the app, choose Open, then confirm in the macOS dialog.</span></li>
-              <li><span class="ru">Если macOS не показывает кнопку «Открыть», попробуйте запустить приложение один раз, затем откройте «Системные настройки» → «Конфиденциальность и безопасность», найдите сообщение о Silva Quieta и нажмите «Всё равно открыть». Подтвердите запуск. Не вводите команды из непроверенных источников.</span><span class="en">If macOS does not offer an Open button, try launching the app once, then go to System Settings → Privacy &amp; Security, find the Silva Quieta notice and choose Open Anyway. Confirm the launch. Do not run commands from unverified sources.</span></li>
+              <li><span class="ru">Скачайте <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg">Silva-Quieta-2.2.0.dmg</a> и откройте его из папки «Загрузки».</span><span class="en">Download <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg">Silva-Quieta-2.2.0.dmg</a> and open it from Downloads.</span></li>
+              <li><span class="ru">Перетащите Silva Quieta в папку «Программы». После копирования извлеките образ диска в Finder и запустите приложение из папки «Программы».</span><span class="en">Drag Silva Quieta to Applications. Once it has copied, eject the disk image in Finder and open the app from Applications.</span></li>
             </ol>
           </div>
         </article>
@@ -116,8 +114,8 @@
 
   <footer class="site-footer"><style>.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px}.fc div{display:grid;gap:10px;align-content:start}.fc a{opacity:.65;text-decoration:none;color:inherit}.fc a:hover{opacity:1}</style><div class="wrap"><div class="fc"><div><strong><span class="ru">Продукт</span><span class="en">Product</span></strong><a href="../#features"><span class="ru">Возможности</span><span class="en">Features</span></a><a href="../#compare"><span class="ru">Сравнение</span><span class="en">Compare</span></a><a href="../#install"><span class="ru">Установка</span><span class="en">Install</span></a><a href="../#updates"><span class="ru">Обновления</span><span class="en">Updates</span></a></div><div><strong><span class="ru">Ресурсы и поддержка</span><span class="en">Resources & support</span></strong><a href="./"><span class="ru">Гайд</span><span class="en">Guide</span></a><a href="../help/"><span class="ru">Центр поддержки</span><span class="en">Help Center</span></a><a href="../privacy/"><span class="ru">Конфиденциальность</span><span class="en">Privacy</span></a><a href="https://silvaquieta.com/?app=Silva%20Quieta#bug"><span class="ru">Сообщить о баге</span><span class="en">Report a bug</span></a></div><div><strong><span class="ru">Экосистема Silva</span><span class="en">Silva ecosystem</span></strong><a href="https://silvaquieta.com"><span class="ru">Silva Hub</span><span class="en">Silva Hub</span></a><a href="https://quieta.silvaquieta.com/"><span class="ru">Silva Quieta</span><span class="en">Silva Quieta</span></a><a href="https://memo.silvaquieta.com"><span class="ru">Silva Memo</span><span class="en">Silva Memo</span></a><a href="https://arca.silvaquieta.com"><span class="ru">Silva Arca</span><span class="en">Silva Arca</span></a></div></div><p style="opacity:.5;margin-top:32px">Silva Quieta v2.2.0</p></div></footer>
 
-  <script src="../script.js?v=3"></script>
-  <script src="../features.js?v=3" defer></script>
+  <script src="../script.js?v=13"></script>
+  <script src="../features.js?v=6" defer></script>
   <script src="../shared/silva.js?v=3" defer></script>
 </body>
 </html>
