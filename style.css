@@ -457,6 +457,22 @@ p, li { text-wrap: pretty; }
 .step p, .step li { font-size: 15.5px; line-height: 1.7; color: var(--muted); }
 .step strong { color: var(--text); font-weight: 600; }
 .step .cta-row { justify-content: flex-start; margin-top: 16px; }
+.release-current {
+  border-color: var(--border-strong);
+  background: linear-gradient(135deg, var(--card), color-mix(in srgb, var(--surface) 72%, var(--card)));
+}
+.release-current h3 { font-size: 28px; }
+.release-current h3 time { margin-top: 8px; font-size: 13px; }
+.release-current .plain { gap: 12px; }
+.release-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.release-actions .btn { flex: none; }
+.release-link { color: var(--muted); font-size: 14px; text-decoration: none; }
+.release-link:hover { color: var(--text); }
+.install-status { max-width: 72ch; margin-bottom: 24px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.install-status strong { color: var(--text); font-weight: 600; }
+.install-steps { max-width: 760px; gap: 14px; }
+.install-steps li { line-height: 1.7; }
+.install-steps a { color: var(--text); text-underline-offset: 3px; }
 .plain { list-style: none; display: grid; gap: 8px; }
 .plain li { position: relative; padding-left: 16px; }
 .plain li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
@@ -668,6 +684,7 @@ details p { padding: 0 0 28px; max-width: 62ch; }
   .section { padding-top: 56px; padding-bottom: 56px; }
   .section-head { margin-bottom: 28px; }
   .step { padding: 28px; border-radius: 20px; }
+  .release-current h3 { font-size: 25px; }
   details { padding: 0 22px; border-radius: 20px; }
   .facts { grid-template-columns: 1fr; margin-top: 40px; }
   .facts > div { padding: 16px 0; }

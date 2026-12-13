@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-site="quieta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title data-ru="Руководство пользователя — Silva Quieta" data-en="User Guide — Silva Quieta">Руководство пользователя — Silva Quieta</title>
+  <meta name="description" content="Подробное руководство по установке Silva Quieta, сценам Silva Stock, Silva Studio, Spaces и горячим клавишам." data-ru="Подробное руководство по установке Silva Quieta, сценам Silva Stock, Silva Studio, Spaces и горячим клавишам." data-en="A detailed guide to installing Silva Quieta, Silva Stock scenes, Silva Studio, Spaces and keyboard shortcuts.">
+  <link rel="canonical" href="https://quieta.silvaquieta.com/guide/">
+  <link rel="icon" href="../favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+  <script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('sq-lang');t=localStorage.getItem('sq-theme')}catch(e){}if(l!=='ru'&&l!=='en')l=/^en/i.test(navigator.language||'')?'en':'ru';if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.lang=l;d.setAttribute('data-theme',t);d.classList.add('js');var e=document.querySelector('title');if(e&&e.getAttribute('data-'+l))document.title=e.getAttribute('data-'+l)})();</script>
+  <link rel="stylesheet" href="../style.css?v=4">
+  <link rel="stylesheet" href="../shared/theme.css?v=3">
+  <link rel="stylesheet" href="../features.css?v=3">
+  <link rel="stylesheet" href="../shared/silva.css?v=3">
+  <link rel="stylesheet" href="../macbook.css?v=3">
+  <link rel="stylesheet" href="../docs.css?v=2">
+  <script src="../shared/core.js?v=3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a href="../#top" class="logo"><picture class="logo-mark" aria-hidden="true"><img src="../shared/tree-mark.svg?v=1" alt="" width="24" height="24"></picture><span>Silva Quieta</span></a>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="../#features"><span class="ru">Возможности</span><span class="en">Features</span></a>
+        <a href="../#compare"><span class="ru">Сравнение</span><span class="en">Compare</span></a>
+        <a href="../#install"><span class="ru">Установка</span><span class="en">Install</span></a>
+        <a href="../#faq"><span class="ru">FAQ</span><span class="en">FAQ</span></a>
+      </nav>
+      <div class="controls">
+        <button id="lang-btn" class="icon-btn text" type="button" aria-label="Language"><span class="ru">EN</span><span class="en">RU</span></button>
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="Theme">
+          <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg" class="btn sm"><span class="ru">Скачать</span><span class="en">Download</span></a>
+        <button id="menu-btn" class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap doc-hero">
+      <h1 class="long"><span class="ru">Руководство пользователя</span><span class="en">User Guide</span></h1>
+    </section>
+
+    <section class="section wrap doc-content">
+      <div class="section-head reveal">
+        <h2><span class="ru">Начните здесь</span><span class="en">Start here</span></h2>
+      </div>
+      <div class="steps doc-steps">
+        <article class="step reveal">
+          <div class="doc-step-title">
+            <h3><span class="ru">Установка и первый запуск</span><span class="en">Install and first launch</span></h3>
+          </div>
+          <div class="doc-step-copy">
+            <p><span class="ru">Для Silva Quieta 2.2.0 требуется macOS 13 Ventura или новее. Текущий .dmg подписан, но ещё не нотариально заверен Apple, поэтому Gatekeeper может показать предупреждение при первом запуске. Это предупреждение нельзя заранее отключить; ниже — безопасный способ разрешить запуск именно скачанного вами приложения.</span><span class="en">Silva Quieta 2.2.0 requires macOS 13 Ventura or later. The current .dmg is signed but not yet notarized by Apple, so Gatekeeper may show a warning on first launch. The warning cannot be prevented in advance; below is the safe way to allow the app you downloaded.</span></p>
+            <ol class="plain">
+              <li><span class="ru">Скачайте <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg">Silva-Quieta-2.2.0.dmg</a> и откройте файл из папки «Загрузки».</span><span class="en">Download <a href="https://github.com/matviukuzmenko-cloud/silva-quieta/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg">Silva-Quieta-2.2.0.dmg</a> and open it from Downloads.</span></li>
+              <li><span class="ru">Перетащите Silva Quieta в папку «Программы», затем извлеките образ диска в Finder.</span><span class="en">Drag Silva Quieta to Applications, then eject the disk image in Finder.</span></li>
+              <li><span class="ru">Если появится предупреждение Gatekeeper, сначала убедитесь, что приложение скачано с официальной страницы релиза Silva Quieta. В Finder нажмите по приложению правой кнопкой мыши (или Control-клик), выберите «Открыть» и подтвердите действие в диалоге macOS.</span><span class="en">If Gatekeeper shows a warning, first make sure the app came from the official Silva Quieta release page. In Finder, right-click (or Control-click) the app, choose Open, then confirm in the macOS dialog.</span></li>
+              <li><span class="ru">Если macOS не показывает кнопку «Открыть», попробуйте запустить приложение один раз, затем откройте «Системные настройки» → «Конфиденциальность и безопасность», найдите сообщение о Silva Quieta и нажмите «Всё равно открыть». Подтвердите запуск. Не вводите команды из непроверенных источников.</span><span class="en">If macOS does not offer an Open button, try launching the app once, then go to System Settings → Privacy &amp; Security, find the Silva Quieta notice and choose Open Anyway. Confirm the launch. Do not run commands from unverified sources.</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="step reveal">
+          <div class="doc-step-title">
+            <h3><span class="ru">Silva Stock: сцены и расписание</span><span class="en">Silva Stock: scenes and schedules</span></h3>
+          </div>
+          <div class="doc-step-copy">
+            <p><span class="ru">В Silva Stock собраны 19 авторских 3D-сцен с плавным воспроизведением до 60 FPS. Выберите понравившуюся сцену вручную или добавьте её в расписание, чтобы оформление менялось в течение дня.</span><span class="en">Silva Stock includes 19 original 3D scenes with smooth playback up to 60 FPS. Pick a scene manually or add it to a schedule so your desktop changes throughout the day.</span></p>
+            <ul class="plain">
+              <li><span class="ru"><strong>По времени суток:</strong> назначьте отдельные сцены на утро (06:00–12:00), день (12:00–18:00), вечер (18:00–23:00) и ночь (23:00–06:00).</span><span class="en"><strong>Time of day:</strong> assign scenes to morning (06:00–12:00), day (12:00–18:00), evening (18:00–23:00) and night (23:00–06:00).</span></li>
+              <li><span class="ru"><strong>Focus Sync:</strong> свяжите сцену с режимом Focus macOS, чтобы рабочий стол поддерживал выбранный режим.</span><span class="en"><strong>Focus Sync:</strong> link a scene with a macOS Focus mode so the desktop follows the mode you choose.</span></li>
+              <li><span class="ru">Плейлист можно переключать вручную или запускать смену по таймеру из меню приложения.</span><span class="en">Switch playlist scenes manually or use the app’s timer to rotate them.</span></li>
+            </ul>
+            <figure class="doc-preview"><video autoplay muted loop playsinline preload="metadata" poster="../assets/shot-lockscreen.png"><source src="../assets/shot-schedule.mp4" type="video/mp4"></video></figure>
+          </div>
+        </article>
+
+        <article class="step reveal">
+          <div class="doc-step-title">
+            <h3><span class="ru">Silva Studio: настройте сцену</span><span class="en">Silva Studio: tune the scene</span></h3>
+          </div>
+          <div class="doc-step-copy">
+            <p><span class="ru">Silva Studio позволяет менять настроение рабочего стола поверх выбранной сцены. Откройте настройки Studio и включайте только те эффекты, которые нужны именно сейчас.</span><span class="en">Silva Studio lets you change the mood of your desktop on top of the selected scene. Open Studio settings and enable only the effects you want.</span></p>
+            <ul class="plain">
+              <li><span class="ru"><strong>Размытие</strong> смягчает фон и помогает значкам и окнам оставаться читаемыми.</span><span class="en"><strong>Blur</strong> softens the background while keeping icons and windows legible.</span></li>
+              <li><span class="ru"><strong>Затемнение</strong> делает яркую сцену спокойнее; <strong>зерно</strong> добавляет ей лёгкую текстуру.</span><span class="en"><strong>Dim</strong> tones down a bright scene; <strong>grain</strong> adds a subtle texture.</span></li>
+              <li><span class="ru"><strong>Часы</strong> можно разместить на рабочем столе и подобрать положение так, чтобы они не перекрывали важные значки.</span><span class="en"><strong>Clock</strong> adds a desktop time display; position it so it does not cover important icons.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step reveal">
+          <div class="doc-step-title">
+            <h3><span class="ru">Spaces, меню и клавиши</span><span class="en">Spaces, menu bar and shortcuts</span></h3>
+          </div>
+          <div class="doc-step-copy">
+            <p><span class="ru">Per-Space Wallpapers позволяют выбрать свою сцену для каждого рабочего стола. Переключитесь на нужный Space, выберите обои в галерее и повторите для остальных рабочих столов. На нескольких мониторах в галерее можно указать все экраны или конкретный дисплей.</span><span class="en">Per-Space Wallpapers lets you choose a scene for each desktop. Switch to a Space, select its wallpaper in the gallery, then repeat for other desktops. With multiple displays, choose all screens or a specific display in the gallery.</span></p>
+            <p><span class="ru">Основные действия доступны и из меню в строке меню macOS. Горячие клавиши Silva Quieta:</span><span class="en">The macOS menu bar also provides quick access. Silva Quieta keyboard shortcuts:</span></p>
+            <ul class="plain">
+              <li><span class="ru"><kbd>⌃⌥⌘P</kbd> — пауза или продолжение.</span><span class="en"><kbd>⌃⌥⌘P</kbd> — pause or resume.</span></li>
+              <li><span class="ru"><kbd>⌃⌥⌘→</kbd> / <kbd>⌃⌥⌘←</kbd> — следующая или предыдущая сцена.</span><span class="en"><kbd>⌃⌥⌘→</kbd> / <kbd>⌃⌥⌘←</kbd> — next or previous scene.</span></li>
+              <li><span class="ru"><kbd>⌃⌥⌘G</kbd> — галерея; <kbd>⌃⌥⌘S</kbd> — настройки.</span><span class="en"><kbd>⌃⌥⌘G</kbd> — gallery; <kbd>⌃⌥⌘S</kbd> — preferences.</span></li>
+            </ul>
+            <figure class="doc-preview"><video autoplay muted loop playsinline preload="metadata" poster="../assets/shot-lockscreen.png"><source src="../assets/shot-displays.mp4" type="video/mp4"></video></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><style>.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px}.fc div{display:grid;gap:10px;align-content:start}.fc a{opacity:.65;text-decoration:none;color:inherit}.fc a:hover{opacity:1}</style><div class="wrap"><div class="fc"><div><strong><span class="ru">Продукт</span><span class="en">Product</span></strong><a href="../#features"><span class="ru">Возможности</span><span class="en">Features</span></a><a href="../#compare"><span class="ru">Сравнение</span><span class="en">Compare</span></a><a href="../#install"><span class="ru">Установка</span><span class="en">Install</span></a><a href="../#updates"><span class="ru">Обновления</span><span class="en">Updates</span></a></div><div><strong><span class="ru">Ресурсы и поддержка</span><span class="en">Resources & support</span></strong><a href="./"><span class="ru">Гайд</span><span class="en">Guide</span></a><a href="../help/"><span class="ru">Центр поддержки</span><span class="en">Help Center</span></a><a href="../privacy/"><span class="ru">Конфиденциальность</span><span class="en">Privacy</span></a><a href="https://silvaquieta.com/?app=Silva%20Quieta#bug"><span class="ru">Сообщить о баге</span><span class="en">Report a bug</span></a></div><div><strong><span class="ru">Экосистема Silva</span><span class="en">Silva ecosystem</span></strong><a href="https://silvaquieta.com"><span class="ru">Silva Hub</span><span class="en">Silva Hub</span></a><a href="https://quieta.silvaquieta.com/"><span class="ru">Silva Quieta</span><span class="en">Silva Quieta</span></a><a href="https://memo.silvaquieta.com"><span class="ru">Silva Memo</span><span class="en">Silva Memo</span></a><a href="https://arca.silvaquieta.com"><span class="ru">Silva Arca</span><span class="en">Silva Arca</span></a></div></div><p style="opacity:.5;margin-top:32px">Silva Quieta v2.2.0</p></div></footer>
+
+  <script src="../script.js?v=3"></script>
+  <script src="../features.js?v=3" defer></script>
+  <script src="../shared/silva.js?v=3" defer></script>
+</body>
+</html>

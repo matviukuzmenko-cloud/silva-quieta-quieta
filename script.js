@@ -7,6 +7,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
+  $$('a[href$="#bug"]').forEach((a) => { a.setAttribute('href', '/help/report/'); });
 
   const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
