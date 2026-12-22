@@ -1,0 +1,41 @@
+/* Праздничный декор и кнопка Mac App Store.
+   Чтобы убрать декор после праздников, удалите подключение festive.js. */
+
+/* Mac App Store */
+.btn-mas{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:#000;color:#fff;text-decoration:none;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .4s ease}
+.btn-mas:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.28)}
+.mas-apple{display:none;font:400 22px/1 -apple-system,BlinkMacSystemFont,sans-serif;margin-top:-3px}
+.is-apple .mas-apple{display:inline}
+.mas-text{display:grid;text-align:left;font-size:15px;font-weight:600;line-height:1.1}
+.mas-text small{font-size:10px;font-weight:500;opacity:.85}
+.release-actions .btn-mas{height:40px}
+.store-note{max-width:560px;margin:14px auto 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.install-card .store-note{margin:14px 0 0;font-size:12.5px;line-height:1.5}
+@media (max-width:640px){.cta-row .btn-mas,.release-actions .btn-mas{width:100%}}
+
+/* Гирлянда */
+body{isolation:isolate}
+.topbar{padding-top:6px}
+.garland{position:absolute;top:0;left:0;width:100%;height:22px;overflow:hidden;pointer-events:none}
+.garland svg{display:block}
+.garland .bulb{animation:twinkle var(--d) ease-in-out var(--delay) infinite}
+.garland .glow{opacity:.28}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.42}}
+
+/* Снежные шапки */
+.snow-cap{position:absolute;z-index:5;left:-6px;width:calc(100% + 12px);height:34px;pointer-events:none;overflow:visible;filter:drop-shadow(0 3px 3px rgba(72,120,165,.32))}
+.mac-lid .snow-cap{top:-14px}
+.install-card{position:relative}
+.install-card .snow-cap{top:-15px}
+
+/* Снегопад */
+.snowfall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.snowfall i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#8fadc9;opacity:var(--o);filter:blur(var(--b));animation:snow-fall var(--t) linear var(--delay) infinite}
+:root[data-theme="dark"] .snowfall i{background:#eef6ff}
+@keyframes snow-fall{to{transform:translate3d(var(--drift),calc(100vh + 24px),0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .garland .bulb{animation:none}
+  .snowfall{display:none}
+  .btn-mas{transition:none}
+}
