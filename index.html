@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" data-theme="dark" data-site="quieta">
 <head>
-  <meta charset="UTF-8"><script src="https://silvaquieta.com/intro.js" defer></script>
+  <meta charset="UTF-8"><script src="https://silvaquieta.com/intro.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <title data-ru="Silva Quieta — 4K видео-обои и Silva Stock для macOS" data-en="Silva Quieta — 4K video wallpapers and Silva Stock for macOS">Silva Quieta — 4K видео-обои и Silva Stock для macOS</title>
@@ -20,7 +20,7 @@
   <meta property="og:description" content="Silva Quieta 2.2.0: 4K видео-обои, Silva Stock, 2.5D-параллакс, расписание сцен, синхронизация экрана блокировки и умная экономия батареи. Бесплатно, Pure Swift.">
   <meta name="twitter:card" content="summary">
   <script>(function(){var d=document.documentElement,l,t;
-try{l=localStorage.getItem('sq-lang');t=localStorage.getItem('sq-theme')}catch(e){}
+try{l=localStorage.getItem('sq-lang');t=(document.cookie.match(/(?:^|;\s*)silva_theme=(dark|light)(?:;|$)/)||[])[1]||localStorage.getItem('sq-theme')}catch(e){}
 if(l!=='ru'&&l!=='en'){l=/^en/i.test(navigator.language||'')?'en':'ru'}
 if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
 d.lang=l;d.setAttribute('data-theme',t);d.classList.add('js');
