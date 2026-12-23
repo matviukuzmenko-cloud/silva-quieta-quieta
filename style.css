@@ -1047,3 +1047,27 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 .btn:hover,.btn-ghost:hover{transform:none!important;box-shadow:none!important}
 .btn:hover{opacity:.85}
 @media (max-width:640px){.hero .cta-row{padding:0 16px}}
+
+/* ===== Первый экран: две кнопки, больше воздуха, крупный MacBook ===== */
+.hero{padding:88px 0 96px}
+.hero h1{margin-bottom:28px}
+.hero .lead{max-width:640px;margin:0 auto 44px;font-size:clamp(18px,1.7vw,21px)}
+.hero-actions{gap:14px}
+.hero-actions .btn-mas,.btn-dmg{height:48px;padding:0 28px;border-radius:999px;font-size:15px;min-width:208px}
+.hero-actions .btn-mas{border-color:rgba(0,0,0,.6)}
+:root[data-theme="dark"] .hero-actions .btn-mas{border-color:rgba(255,255,255,.5)}
+.hero-actions .mas-text{font-size:15px}
+.btn-dmg{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease)}
+.btn-dmg:hover{background:var(--surface-2)}
+.hero .hero-showcase{max-width:1100px;margin-top:64px}
+.hero .mac-stage.hero-mac-stage{width:min(1100px,92vw);filter:none}
+.hero-mac-stage .mac-lid-front{box-shadow:inset 0 0 0 1px rgba(180,200,255,.14),inset 0 1px 0 rgba(180,200,255,.2),0 30px 60px -24px rgba(0,0,0,.38),0 70px 130px -40px rgba(0,0,0,.42)}
+.hero-mac-stage::after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:-34px;height:64px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.34),transparent);pointer-events:none}
+.install-card .download-version{margin:8px 0 0;text-align:left}
+@media (max-width:640px){
+  .hero{padding:64px 0 64px}
+  .hero .lead{margin-bottom:32px;padding:0 16px}
+  .hero-actions .btn-dmg{width:100%}
+  .hero .hero-showcase{margin-top:56px}
+  .hero .mac-stage.hero-mac-stage{width:92vw}
+}
