@@ -4,9 +4,10 @@
   const ANCHORS = '.mac-lid-front, .app-card, .install-card, .xcmp, .site-footer, body > footer';
   const STEP = 3, HEAD = 64, PAD = 30, RMAX = 24, G = 1700;
   const WAIT = 3.5, REGROW = 8; // секунд: пауза после следа и время полного зарастания
+  const V = new URL('vendor/', document.currentScript.src).href;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const style = document.createElement('style');
-  style.textContent = 'body{isolation:isolate}img.snow-cap,.snowfall,svg.drift,div.drift{display:none!important}.snow-c{pointer-events:none;left:0;top:0}';
+  style.textContent = 'body{isolation:isolate}img.snow-cap,.snowfall,svg.drift,div.drift{display:none!important}.snow-c{pointer-events:none;left:0;top:0;filter:drop-shadow(0 3px 4px rgba(45,75,120,.3))}#snow-sky{position:fixed;inset:0;z-index:-1;pointer-events:none}';
   document.head.appendChild(style);
   const rand = (a, b) => a + Math.random() * (b - a);
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -16,12 +17,14 @@
     c.width = w * dpr; c.height = h * dpr; document.body.appendChild(c);
     const x = c.getContext('2d'); x.scale(dpr, dpr); return x;
   }
-  let W, H, sky, fx, flakes;
+  let W, H, fx, engine, acc = 0;
+  const img = name => Object.assign(new Image(), { src: V + name });
+  const strip = img('drift.webp'), ballImg = img('ball.webp'), flake = img('flake0.png');
+  strip.onload = () => drifts.forEach(d => d.dirty = 1);
   function resize() {
-    sky && sky.canvas.remove(); fx && fx.canvas.remove();
+    fx && fx.canvas.remove();
     W = document.documentElement.clientWidth; H = innerHeight;
-    sky = canvas('fixed', -1, W, H); fx = canvas('fixed', 9, W, H);
-    flakes = Array.from({ length: Math.min(110, W * H / 14000 | 0) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.8, 2.3), p: rand(0, 6.3), a: rand(.4, .85) }));
+    fx = canvas('fixed', 9, W, H);
   }
   addEventListener('resize', resize); resize();
 
@@ -38,8 +41,7 @@
       const wave = 8 + 2.6 * Math.sin(x / 73 + s) + 1.5 * Math.sin(x / 29 + s * 3) + .6 * Math.sin(x / 9 + s * 5);
       base[i] = (wave + mound) * Math.min(1, Math.sqrt(edge / 16));
     }
-    const grain = Array.from({ length: w / 5 | 0 }, () => [rand(4, w - 4), Math.random()]);
-    return { el, w, n, top, base, h: base.slice(), hit: new Float64Array(n), grain, c: canvas('absolute', 8, w + PAD * 2, HEAD + 44), X: 0, Y: 0, dirty: 1, alpha: -1 };
+    return { el, w, n, top, base, h: base.slice(), hit: new Float64Array(n), c: canvas('absolute', 8, w + PAD * 2, HEAD + 44), X: 0, Y: 0, dirty: 1, alpha: -1 };
   }
   const drop = d => { d.c.canvas.remove(); drifts.delete(d.el); balls = balls.filter(b => b.free || b.d !== d); };
   function scan() {
@@ -55,9 +57,11 @@
     if (a !== d.alpha) { d.alpha = a; d.c.canvas.style.opacity = a; }
   }
 
-  let mx = -1e4, my = -1e4, sx, sy;
+  let mx = -1e4, my = -1e4, sx, sy, stamp = 0;
   addEventListener('pointermove', e => {
     if (e.screenX === sx && e.screenY === sy) return; // событие от прокрутки, а не от мыши
+    const speed = Math.hypot(e.pageX - mx, e.pageY - my) / Math.max(8, e.timeStamp - stamp) * 1000; stamp = e.timeStamp;
+    if (speed > 900 && speed < 9000 && bits.length < 60 && !calm.matches && !e.target.closest('a,button')) spark(e.pageX, e.pageY, 1, 14);
     sx = e.screenX; sy = e.screenY; mx = e.pageX; my = e.pageY;
     for (const d of drifts.values()) {
       const x = mx - d.X, i = Math.round(x / STEP);
@@ -73,9 +77,18 @@
   }, { passive: true });
 
   function release(b) {
-    b.free = true; b.X = b.d.X + b.x; b.Y = b.d.Y - b.r; b.y0 = b.Y;
-    b.vx = Math.max(-360, Math.min(360, b.v)) || (b.x < b.d.w / 2 ? -60 : 60); b.vy = -40;
-    b.floor = Math.max(scrollY + H, b.Y + 300);
+    const { Engine, Bodies, Body, Composite } = Matter;
+    engine = engine || Engine.create();
+    b.free = true; b.d.dirty = 1; b.age = 0; b.hits = 0;
+    b.body = Bodies.circle(b.d.X + b.x, b.d.Y - b.r - 1, b.r, { restitution: .55, friction: .05, frictionAir: .004, collisionFilter: { group: -1 } });
+    Body.setVelocity(b.body, { x: Math.max(-9, Math.min(9, b.v / 60)) || (b.x < b.d.w / 2 ? -2 : 2), y: -2 });
+    // свежие границы карточек и кнопок в координатах документа
+    b.walls = [...document.querySelectorAll(ANCHORS + ',main a, main button')].filter(el => el !== b.d.el && el.offsetWidth > 20).map(el => {
+      const q = el.getBoundingClientRect();
+      return Bodies.rectangle(q.left + scrollX + q.width / 2, q.top + scrollY + q.height / 2, q.width, q.height, { isStatic: true });
+    });
+    b.world = Engine.create(); b.floor = scrollY + H;
+    Composite.add(b.world.world, [b.body, ...b.walls]);
   }
   function roll(b, dt, now) {
     const d = b.d, goal = Math.max(0, Math.min(d.w, b.tx));
@@ -95,41 +108,36 @@
     else if (b.idle > 4) b.r -= dt * 8;
     return b.r > 3;
   }
-  function burst(x, y, r) {
-    for (let i = 0, n = 12 + (Math.random() * 4 | 0); i < n; i++)
-      bits.push({ x, y, vx: rand(-150, 150), vy: rand(-260, -50), r: rand(1.4, 2 + r / 8), life: rand(.6, 1.1) });
+  function spark(x, y, n, size) {
+    for (let i = 0; i < n; i++) bits.push({ x: x + rand(-4, 4), y: y + rand(-4, 4), vx: rand(-45, 45), vy: rand(-60, 10), s: rand(size * .5, size), a: rand(0, 6), life: 1.2 });
   }
   function fall(b, dt) {
-    const before = b.Y + b.r;
-    b.vy += G * dt; b.X += b.vx * dt; b.Y += b.vy * dt; b.rot += b.vx * dt / b.r;
-    const low = b.Y + b.r;
-    let floor = low >= b.floor ? b.floor : 0;
-    for (const d of drifts.values())
-      if (d !== b.d && d.alpha > .5 && b.X > d.X && b.X < d.X + d.w && before <= d.Y && low >= d.Y) floor = d.Y;
-    if (!floor) return true;
-    burst(b.X, floor - 3, b.r); return false;
+    b.age += dt;
+    for (b.acc = (b.acc || 0) + dt; b.acc >= 1 / 60; b.acc -= 1 / 60) Matter.Engine.update(b.world, 1000 / 60);
+    const p = b.body.position, v = b.body.velocity, touch = Matter.Query.collides(b.body, b.walls).length > 0;
+    if (touch && !b.was) b.hits++;
+    b.was = touch; b.X = p.x; b.Y = p.y; b.rot = b.body.angle + v.x * .05;
+    if (b.hits < 3 && b.age < 3.5 && p.y + b.r < b.floor) return true;
+    for (let i = 0; i < 14; i++) spark(p.x, p.y, 1, b.r * .9);
+    return false;
   }
 
-  function disc(c, x, y, r, fill) { c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
-  let dark, snow, edge, speck;
-  function solid(c) { c.shadowColor = dark ? 'rgba(0,0,0,.45)' : 'rgba(40,60,95,.28)'; c.shadowBlur = 7 * dpr; c.shadowOffsetY = 3 * dpr; c.fillStyle = snow; c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = edge; c.lineWidth = .8; c.stroke(); }
-  function drawBall(c, x, y, r, rot) {
-    c.beginPath();
-    for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.2832, q = r * (1 + .035 * Math.sin(3 * (a - rot)) + .025 * Math.sin(7 * (a - rot))); c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
-    solid(c);
-    for (let i = 0; i < r * 1.2; i++) disc(c, x + Math.cos(rot + i * 2.4) * r * .85 * Math.sqrt((i % 11) / 11), y + Math.sin(rot + i * 2.4) * r * .85 * Math.sqrt((i % 11) / 11), .8, speck);
+  let dark;
+  function sprite(c, im, x, y, size, rot) {
+    if (!im.complete) return;
+    c.save(); c.translate(x, y); c.rotate(rot); c.drawImage(im, -size / 2, -size / 2, size, size); c.restore();
   }
+  const drawBall = (c, x, y, r, rot) => sprite(c, ballImg, x, y, r * 2.12, rot);
   function drawDrift(d) {
     const c = d.c; c.clearRect(0, 0, d.w + PAD * 2, HEAD + 44);
-    const X = i => PAD + i * STEP, S = i => HEAD + d.top[i] + 1.5;
-    c.beginPath(); c.moveTo(X(0), S(0));
-    for (let i = 0; i < d.n; i++) c.lineTo(X(i), S(i) - d.h[i] - 1.5);
-    for (let i = d.n - 1; i >= 0; i--) c.lineTo(X(i), S(i) + Math.min(2.5, d.h[i] * .25));
-    c.closePath(); solid(c);
-    for (const [x, q] of d.grain) { const i = Math.min(d.n - 1, Math.round(x / STEP)); disc(c, PAD + x, S(i) - q * d.h[i] * .85, .7, speck); }
+    if (!strip.complete) { d.dirty = 1; return; }
+    for (let i = 0; i < d.n - 1; i++) {
+      const h = (d.h[i] + d.h[i + 1]) / 2, S = HEAD + (d.top[i] + d.top[i + 1]) / 2 + 2;
+      if (h > .3) c.drawImage(strip, (i * STEP) % 1000, 0, STEP, 64, PAD + i * STEP, S - h - 2, STEP + .6, h + 2 + Math.min(2.5, h * .25));
+    }
     for (const b of balls) if (!b.free && b.d === d) {
       const i = Math.max(0, Math.min(d.n - 1, Math.round(b.x / STEP)));
-      drawBall(c, PAD + b.x, S(i) - b.r, b.r, b.rot);
+      drawBall(c, PAD + b.x, HEAD + d.top[i] + 2 - b.r, b.r, b.rot);
     }
   }
 
@@ -137,8 +145,7 @@
   function frame(ms) {
     const now = ms / 1000, dt = Math.max(.001, Math.min(.033, (ms - last) / 1000)); last = ms;
     dark = document.documentElement.dataset.theme === 'dark';
-    snow = dark ? '#e9e8e4' : '#fff'; edge = dark ? 'rgba(255,255,255,.5)' : 'rgba(125,145,175,.4)'; speck = 'rgba(130,145,170,.28)';
-    if (now - scanned > .5) { scan(); scanned = now; }
+        if (now - scanned > .5) { scan(); scanned = now; }
     balls = balls.filter(b => b.free ? fall(b, dt) : roll(b, dt, now));
     for (const d of drifts.values()) {
       place(d);
@@ -147,22 +154,32 @@
     }
     theme = dark;
 
-    sky.clearRect(0, 0, W, H);
-    if (!calm.matches) for (const f of flakes) {
-      f.y += (12 + f.r * 12) * dt; f.x += Math.sin(now * .6 + f.p) * 8 * dt;
-      if (f.y > H + 4) { f.y = -4; f.x = rand(0, W); }
-      sky.globalAlpha = f.a; disc(sky, f.x, f.y, f.r, dark ? '#e9e8e4' : '#aebfd6');
-    }
     fx.clearRect(0, 0, W, H);
     for (const b of balls) if (b.free) drawBall(fx, b.X - scrollX, b.Y - scrollY, b.r, b.rot);
     bits = bits.filter(p => {
-      p.life -= dt; p.vy += G * .6 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      p.life -= dt; p.vx *= 1 - dt * 1.5; p.vy += 130 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       if (p.life <= 0) return false;
-      fx.globalAlpha = Math.min(1, p.life * 2.5);
-      fx.beginPath(); fx.arc(p.x - scrollX, p.y - scrollY, p.r, 0, 6.2832); solid(fx);
+      fx.globalAlpha = Math.min(1, p.life * 1.6);
+      sprite(fx, flake, p.x - scrollX, p.y - scrollY, p.s, p.a + p.life * 2);
       fx.globalAlpha = 1; return true;
     });
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  const load = f => new Promise((ok, no) => document.head.appendChild(Object.assign(document.createElement('script'), { src: V + f, onload: ok, onerror: no })));
+  load('matter.min.js').then(() => requestAnimationFrame(frame));
+  if (!calm.matches) load('tsparticles.min.js').then(async () => {
+    if (window.loadSlim) await loadSlim(tsParticles);
+    document.body.appendChild(Object.assign(document.createElement('div'), { id: 'snow-sky' }));
+    await tsParticles.load({ id: 'snow-sky', options: {
+      fullScreen: { enable: false }, detectRetina: true, fpsLimit: 60,
+      particles: {
+        number: { value: 70, density: { enable: true } },
+        shape: { type: 'image', options: { image: [0, 1, 2].map(k => ({ src: V + `flake${k}.png`, width: 128, height: 128 })) } },
+        size: { value: { min: 3, max: 9 } }, opacity: { value: { min: .6, max: 1 } },
+        rotate: { value: { min: 0, max: 360 }, animation: { enable: true, speed: 6 } },
+        wobble: { enable: true, distance: 6, speed: 4 },
+        move: { enable: true, direction: 'bottom', speed: { min: .4, max: 1.3 }, outModes: 'out' }
+      }
+    } });
+  });
 })();
