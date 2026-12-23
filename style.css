@@ -1046,3 +1046,4 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
 .btn::after,.btn-ghost::after{display:none!important}
 .btn:hover,.btn-ghost:hover{transform:none!important;box-shadow:none!important}
 .btn:hover{opacity:.85}
+@media (max-width:640px){.hero .cta-row{padding:0 16px}}

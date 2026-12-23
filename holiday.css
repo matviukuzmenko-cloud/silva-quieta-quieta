@@ -1,0 +1,38 @@
+/* Новогоднее оформление. После праздников удалите подключение holiday.css и папку deco/. */
+body{isolation:isolate}
+
+/* Гирлянда по верхнему краю шапки */
+.topbar{padding-top:23px}
+html{scroll-padding-top:79px}
+.section{scroll-margin-top:79px}
+.garland,.garland::before,.garland::after{position:absolute;top:0;left:0;right:0;height:60px;background:repeat-x 0 0/320px 60px;pointer-events:none}
+.garland{background-image:url(deco/garland.png)}
+.garland::before,.garland::after{content:"";animation:breathe 4.8s cubic-bezier(.45,0,.55,1) infinite}
+.garland::before{background-image:url(deco/glow-a.png)}
+.garland::after{background-image:url(deco/glow-b.png);animation-delay:-2.4s}
+@keyframes breathe{0%,100%{opacity:.12}50%{opacity:1}}
+
+/* Снег, лежащий на краях */
+.snow-cap{position:absolute;z-index:5;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
+.mac-lid .snow-cap{left:-1%;width:102%;top:-24px}
+.install-card{position:relative}
+.install-card .snow-cap{left:-9px;width:calc(100% + 18px);top:-23px}
+.app-card{position:relative}
+.app-card .snow-cap{left:-9px;width:calc(100% + 18px);top:-21px}
+.site-footer{position:relative;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.drift{position:absolute;left:0;right:0;bottom:0;height:64px;background:url(deco/drift.png) repeat-x 0 100%/960px 64px;pointer-events:none}
+
+/* Снегопад на фоне: два слоя разной глубины */
+.snowfall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.snowfall i{position:absolute;left:0;right:0;top:-960px;bottom:0;background:url(deco/flakes-far.png) 0 0/960px 960px;animation:fall 76s linear infinite;will-change:transform}
+.snowfall i+i{background-image:url(deco/flakes-near.png);animation-duration:42s}
+:root:not([data-theme="dark"]) .snowfall{filter:brightness(.68) sepia(1) hue-rotate(170deg) saturate(1.6)}
+@keyframes fall{to{transform:translate3d(0,960px,0)}}
+
+@media (max-width:760px){.menu{top:79px}}
+@media (max-width:640px){
+  .mac-lid .snow-cap{top:-12px}
+  .install-card .snow-cap{top:-14px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){.garland::before,.garland::after{animation:none;opacity:.7}.snowfall{display:none}}
+.app-card:nth-child(2) .snow-cap{transform:scaleX(-1)}
