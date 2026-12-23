@@ -7,6 +7,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
+  if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.classList.add('is-apple'); // символ Apple есть только в шрифтах Apple
   $$('a[href$="#bug"]').forEach((a) => { a.setAttribute('href', '/help/report/'); });
 
   const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
@@ -152,7 +153,6 @@
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const downloadToast = $('#download-toast');
   const downloadPath = '/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg';
-  const shimmerTimers = new WeakMap();
   let toastTimer = 0;
   let toastHideTimer = 0;
   $$('a[href]').forEach((link) => {
@@ -181,13 +181,6 @@
     const url = new URL(link.href, location.href);
     if (!url.pathname.endsWith(downloadPath)) return;
     showDownloadToast();
-    if (link.matches('.btn, .download-cta')) {
-      window.clearTimeout(shimmerTimers.get(link));
-      link.classList.remove('is-shimmering');
-      void link.offsetWidth;
-      link.classList.add('is-shimmering');
-      shimmerTimers.set(link, window.setTimeout(() => link.classList.remove('is-shimmering'), 950));
-    }
   });
   const bugReportForm = $('#bug-report-form');
   if (bugReportForm) {

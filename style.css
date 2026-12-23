@@ -167,19 +167,7 @@ p, li { text-wrap: pretty; }
   font-weight: 600;
 }
 .btn { position: relative; overflow: hidden; }
-.btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--bg) 38%, transparent) 50%, transparent 70%);
-  transform: translateX(-130%);
-  pointer-events: none;
-}
 .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--text) 45%, transparent); }
-.btn:hover::after { transform: translateX(130%); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .btn:active, .btn-ghost:active { transform: scale(0.97); transition-duration: 0.12s; }
 
 .btn-ghost {
@@ -645,7 +633,6 @@ details p { padding: 0 0 28px; max-width: 62ch; }
   .js .f-row { opacity: 1; filter: none; transform: none; transition: none; }
   .js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .hero h1 .wi { animation: none; }
-  .btn::after { display: none; }
   .clip, .clip video { transition: none; }
   .leaving main, .leaving .site-footer { opacity: 1; transform: none; }
 }
@@ -975,32 +962,7 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(255,255,255,.32);
-  box-shadow: 0 12px 28px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.42);
   transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .4s var(--out);
-}
-.download-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(0,0,0,.22), 0 0 28px color-mix(in srgb,var(--text) 12%,transparent), inset 0 1px 0 rgba(255,255,255,.5);
-}
-.download-trigger.is-shimmering::after {
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(110deg,transparent 28%,rgba(255,255,255,.9) 48%,rgba(174,222,249,.95) 53%,transparent 74%);
-  background-size: 240% 100%;
-  background-position: 0 50%;
-  transform: none;
-  opacity: 0;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: download-silk-shimmer .95s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes download-silk-shimmer {
-  0% { opacity: 0; background-position: 0 50%; }
-  25% { opacity: .9; }
-  100% { opacity: 0; background-position: 100% 50%; }
 }
 .download-version { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
 .download-toast[hidden] { display: none; }
@@ -1064,7 +1026,23 @@ img.app-icon { display: block; width: 64px; height: 64px; border-radius: 15px; o
   .download-toast-message { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .download-trigger.is-shimmering::after { animation: none; opacity: 0; }
   .download-toast { transition: none; }
   .download-toast.is-progressing .download-toast-progress::before { animation: none; transform: scaleX(1); }
 }
+
+/* Кнопка Mac App Store и пометка о странах */
+.btn-mas{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:#000;color:#fff;text-decoration:none;white-space:nowrap;transition:opacity .2s var(--ease)}
+.btn-mas:hover{opacity:.85}
+.mas-apple{display:none;font:400 22px/1 -apple-system,BlinkMacSystemFont,sans-serif;margin-top:-3px}
+.is-apple .mas-apple{display:inline}
+.mas-text{display:grid;text-align:left;font-size:15px;font-weight:600;line-height:1.1}
+.mas-text small{font-size:10px;font-weight:500;opacity:.85}
+.store-note{max-width:560px;margin:14px auto 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+@media (max-width:640px){.cta-row .btn-mas,.release-actions .btn-mas{width:100%}}
+.release-actions .btn-mas{height:40px}
+.install-card .store-note{margin:14px 0 0}
+
+/* Без бликов при наведении, в том числе из общих стилей */
+.btn::after,.btn-ghost::after{display:none!important}
+.btn:hover,.btn-ghost:hover{transform:none!important;box-shadow:none!important}
+.btn:hover{opacity:.85}
