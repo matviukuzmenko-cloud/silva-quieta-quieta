@@ -39,7 +39,6 @@ html{scroll-padding-top:var(--head-h)}
   box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 9%,transparent),0 30px 60px -36px rgba(0,0,0,.45)}
 .hero .lead{margin-bottom:22px}
 .hero-card .store-note{margin-top:16px}
-.snow-cap{position:absolute;left:-10px;top:-17px;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(40,90,140,.34)) drop-shadow(0 1px 1px rgba(60,110,160,.3))}
 
 /* Иней на карточках функций */
 #features .feat-media.frosted{position:relative}
