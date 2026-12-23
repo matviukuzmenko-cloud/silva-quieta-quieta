@@ -13,8 +13,12 @@ html{scroll-padding-top:79px}
 @keyframes breathe{0%,100%{opacity:.12}50%{opacity:1}}
 
 /* Снег, лежащий на краях */
+.snow-cap{position:absolute;z-index:5;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
+.mac-lid .snow-cap{left:-1%;width:102%;top:-24px}
 .install-card{position:relative}
+.install-card .snow-cap{left:-9px;width:calc(100% + 18px);top:-23px}
 .app-card{position:relative}
+.app-card .snow-cap{left:-9px;width:calc(100% + 18px);top:-21px}
 .site-footer{position:relative;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .drift{position:absolute;left:0;right:0;bottom:0;height:64px;background:url(deco/drift.png) repeat-x 0 100%/960px 64px;pointer-events:none}
 
@@ -27,5 +31,8 @@ html{scroll-padding-top:79px}
 
 @media (max-width:760px){.menu{top:79px}}
 @media (max-width:640px){
+  .mac-lid .snow-cap{top:-12px}
+  .install-card .snow-cap{top:-14px;height:34px}
 }
 @media (prefers-reduced-motion:reduce){.garland::before,.garland::after{animation:none;opacity:.7}.snowfall{display:none}}
+.app-card:nth-child(2) .snow-cap{transform:scaleX(-1)}
