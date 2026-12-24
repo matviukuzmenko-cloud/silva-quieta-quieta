@@ -531,4 +531,4 @@
 })();
 
 /* Зимний снег */
-document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=1' }));
+document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=2' }));
