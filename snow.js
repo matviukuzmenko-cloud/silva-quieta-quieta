@@ -344,7 +344,7 @@
       vx,
       vy: 0,
       held: false,
-      mode: 'drift',
+      mode: Math.abs(vx) > 8 ? 'roll' : 'drift',
       trail: []
     };
     balls.push(b);
@@ -411,9 +411,11 @@
       if (ly < top - 14 || ly > top + 24) continue;
       carveAtPointer(d, lx, dx * 18);
       for (const b of balls) {
-        if (b.d !== d || b.mode !== 'drift') continue;
+        if (b.d !== d) continue;
         if (Math.abs(b.lx - lx) < 20) {
           b.lx = lx;
+          b.vx = clamp(dx * 18, -420, 420);
+          b.mode = 'roll';
           b.px = d.rect.left + lx;
           b.py = d.rect.top - surfaceHeight(d, lx) - b.r;
           placeBall(b);
