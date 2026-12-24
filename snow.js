@@ -9,7 +9,7 @@
   const RMAX = 13;
   const MAX_BALLS = 2;
   const G = 1250;
-  const MAX_HEIGHT = 52;
+  const MAX_HEIGHT = 18;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -102,7 +102,7 @@
       rect: null,
       fullDepth: [],
       depth: [],
-      depthByStage: [.28, .45, .7, 1],
+      depthByStage: [1],
       scale: 1,
       scaleTarget: 1,
       dugAt: 0
@@ -129,7 +129,7 @@
       const wave =
         7 * Math.exp(-Math.pow((x - d.w * .27) / 42, 2)) +
         5 * Math.exp(-Math.pow((x - d.w * .70) / 48, 2));
-      d.fullDepth[i] = (12 + wave) * fade;
+      d.fullDepth[i] = (10 + wave * .28) * fade;
       d.depth[i] = d.fullDepth[i];
     }
   }
@@ -154,6 +154,7 @@
   }
   scanDrifts();
   setInterval(scanDrifts, 500);
+  addEventListener('scroll', scanDrifts, { passive: true });
 
   function roundDugSnow(depth, x, radius, amount) {
     const center = Math.round(x / STEP);
@@ -179,15 +180,15 @@
   }
 
   function grow(d, dt) {
-    d.scaleTarget = 3.2;
+    d.scaleTarget = 1.12;
     d.scale += (d.scaleTarget - d.scale) * (1 - Math.exp(-dt * .18));
     for (let stage = 0; stage < d.depthByStage.length; stage++) {
       d.depthByStage[stage] += (1 - d.depthByStage[stage]) * (1 - Math.exp(-dt * .12));
     }
     for (let i = 0; i < d.depth.length; i++) {
       const x = i * STEP;
-      const edgeWave = 1 + .14 * Math.sin(x / 19) * (1 - d.scale / 3.2);
-      d.fullDepth[i] = clamp(d.fullDepth[i] * (1 + dt * .012 * edgeWave), 0, MAX_HEIGHT);
+      const edgeWave = 1 + .14 * Math.sin(x / 19) * (1 - d.scale / 1.12);
+      d.fullDepth[i] = clamp(d.fullDepth[i] * (1 + dt * .004 * edgeWave), 0, MAX_HEIGHT);
     }
   }
 
@@ -195,8 +196,8 @@
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < depth.length - 1; i++) {
         const diff = depth[i] - depth[i + 1];
-        if (Math.abs(diff) <= 7) continue;
-        const transfer = (diff - Math.sign(diff) * 7) * .28 * dt * 60;
+        if (Math.abs(diff) <= 3) continue;
+        const transfer = (diff - Math.sign(diff) * 3) * .22 * dt * 60;
         depth[i] -= transfer;
         depth[i + 1] += transfer;
         depth[i] = clamp(depth[i], 0, MAX_HEIGHT);
@@ -217,9 +218,9 @@
     if (d.depth.length < 2) return;
 
     ctx.save();
-    ctx.shadowColor = 'rgba(58,82,118,.18)';
-    ctx.shadowBlur = 5;
-    ctx.shadowOffsetY = 4;
+    ctx.shadowColor = 'rgba(58,82,118,.12)';
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetY = 3;
     ctx.beginPath();
     ctx.moveTo(0, 64);
     ctx.lineTo(0, 18);
@@ -291,7 +292,7 @@
       if (i < 0 || i >= depth.length) continue;
       const dx = (i - center) * STEP;
       const bell = Math.exp(-(dx * dx) / (2 * radius * radius));
-      depth[i] = clamp(depth[i] + amount * bell, 0, fullDepth[i] * 3.2);
+      depth[i] = clamp(depth[i] + amount * bell, 0, fullDepth[i] * 1.18);
     }
   }
 
@@ -604,7 +605,7 @@
       if (performance.now() - d.dugAt > 2500) scaleTo(d.depth, d.fullDepth, d.scale, dt);
       drawDrift(d);
     }
-    scaleTo(groundDepth, groundFullDepth, idleTime > 15 ? 3.2 : 1, dt);
+    scaleTo(groundDepth, groundFullDepth, idleTime > 15 ? 1.12 : 1, dt);
     relax(groundDepth, dt);
     drawGround();
 
