@@ -23,8 +23,9 @@
     'html.silva-snow-grab,html.silva-snow-grab *{cursor:grabbing!important;user-select:none!important}' +
     'html.silva-snow-hover,html.silva-snow-hover *{cursor:grab!important}' +
     '.silva-snowball{position:absolute;z-index:1195;border-radius:50%;pointer-events:none;' +
-    'background:radial-gradient(circle at 32% 25%,#fff 0 10%,#f7fbff 34%,#dde7f3 70%,#b6c6dc 100%);' +
-    'box-shadow:inset -2px -3px 5px rgba(122,145,176,.22),inset 2px 2px 3px rgba(255,255,255,.95),0 3px 5px rgba(72,96,128,.20)}';
+    'background:radial-gradient(circle at 35% 30%,#fff 0 12%,#edf5ff 65%,#b4ceea 100%);' +
+    'box-shadow:0 3px 5px rgba(50,95,145,.25),inset 1px 2px 3px rgba(255,255,255,.9)}' +
+    '.silva-snowball::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9) 0 8%,transparent 9%),radial-gradient(circle at 70% 65%,rgba(130,170,215,.30) 0 10%,transparent 11%)}';
   document.head.appendChild(style);
 
   function makeCanvas(className) {
@@ -268,20 +269,22 @@
     const ctx = d.ctx;
     ctx.clearRect(0, 0, d.w, 72);
     if (!d.layer || d.layer.width < 2) return;
+
     ctx.save();
-    ctx.shadowColor = 'rgba(58,82,118,.12)';
-    ctx.shadowBlur = 3;
+    ctx.globalAlpha = .86;
+    ctx.shadowColor = 'rgba(50,95,145,.22)';
+    ctx.shadowBlur = 5;
     ctx.shadowOffsetY = 3;
     ctx.beginPath();
     ctx.moveTo(0, 72);
     ctx.lineTo(0, 18);
     for (let i = 0; i < d.layer.width; i++) {
       const x = i * STEP;
-      const y = 18 - d.layer.depth[i];
+      const y = 18 - d.layer.depth[i] * .92;
       if (i === 0) ctx.lineTo(x, y);
       else {
         const px = (i - 1) * STEP;
-        const py = 18 - d.layer.depth[i - 1];
+        const py = 18 - d.layer.depth[i - 1] * .92;
         ctx.quadraticCurveTo(px, py, (px + x) * .5, (py + y) * .5);
       }
     }
@@ -306,7 +309,11 @@
     }
     ctx.lineTo(d.w, 72);
     ctx.closePath();
-    ctx.fillStyle = '#ffffff';
+    const grad = ctx.createLinearGradient(0, 14 - 18, 0, 76);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(.55, '#eef6ff');
+    grad.addColorStop(1, '#bdd5ee');
+    ctx.fillStyle = grad;
     ctx.fill();
   }
 
