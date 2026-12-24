@@ -476,24 +476,6 @@
     });
   });
 
-  const siteKey = 'sq-site-version';
-  const checkSite = () => {
-    if (!window.fetch) return;
-    fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        const v = d && (d.site || d.version);
-        if (!v) return;
-        const saved = store.get(siteKey);
-        store.set(siteKey, String(v));
-        if (saved && saved !== String(v)) {
-          fetch(location.href, { cache: 'reload' }).catch(() => {}).then(() => location.reload());
-        }
-      })
-      .catch(() => {});
-  };
-  checkSite();
-  window.addEventListener('pageshow', (e) => { if (e.persisted) checkSite(); });
 
   /* stats: shared/silva.js */
 })();
@@ -529,6 +511,3 @@
       .catch(() => {});
   } catch (e) {}
 })();
-
-/* Зимний снег */
-document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=2' }));
