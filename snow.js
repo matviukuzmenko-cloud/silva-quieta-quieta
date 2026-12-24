@@ -226,11 +226,12 @@
     for (let i = 0; i < d.layer.width; i++) {
       const x = i * STEP;
       const edge = Math.min(x, d.w - x);
-      const fade = clamp(edge / 28, 0, 1);
-      const wave =
-        7 * Math.exp(-Math.pow((x - d.w * .27) / 42, 2)) +
-        5 * Math.exp(-Math.pow((x - d.w * .70) / 48, 2));
-      d.layer.fullDepth[i] = (10 + wave * .28) * fade;
+      const fade = clamp(edge / 18, 0, 1);
+      const broad =
+        15 +
+        3 * Math.exp(-Math.pow((x - d.w * .18) / (d.w * .13), 2)) +
+        2.5 * Math.exp(-Math.pow((x - d.w * .61) / (d.w * .11), 2));
+      d.layer.fullDepth[i] = broad * fade;
       d.layer.depth[i] = d.layer.fullDepth[i];
     }
   }
