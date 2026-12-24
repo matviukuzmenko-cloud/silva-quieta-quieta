@@ -109,9 +109,9 @@
       const edge = Math.min(x, d.w - x);
       const edgeFade = clamp(edge / 28, 0, 1);
       const hump =
-        7 * Math.exp(-Math.pow((x - d.w * .27) / 38, 2)) +
-        5 * Math.exp(-Math.pow((x - d.w * .70) / 46, 2));
-      d.heights[i] = old && old.length ? old[Math.min(old.length - 1, i)] : (14 + hump) * edgeFade;
+        4.5 * Math.exp(-Math.pow((x - d.w * .27) / 42, 2)) +
+        3.5 * Math.exp(-Math.pow((x - d.w * .70) / 48, 2));
+      d.heights[i] = old && old.length ? old[Math.min(old.length - 1, i)] : (11 + hump) * edgeFade;
     }
   }
 
@@ -328,7 +328,7 @@
     return null;
   }
 
-  function createBall(d, x) {
+  function createBall(d, x, vx = 0) {
     if (balls.length >= MAX_BALLS) return null;
     const el = document.createElement('div');
     el.className = 'silva-snowball';
@@ -341,7 +341,7 @@
       r: R0,
       px: d.rect.left + x,
       py: d.rect.top - surfaceHeight(d, x) - R0,
-      vx: 0,
+      vx,
       vy: 0,
       held: false,
       mode: 'drift',
@@ -363,12 +363,12 @@
     b.el.style.transform = `translate(${b.px - b.r}px,${b.py - b.r}px)`;
   }
 
-  function carveAtPointer(d, lx) {
+  function carveAtPointer(d, lx, vx = 0) {
     const removed = gaussianCarve(d.heights, lx, 2.2, 12);
     if (removed > .001) {
       if (balls.length < MAX_BALLS) {
         const existing = balls.find(b => b.d === d && b.mode === 'drift' && Math.abs(b.lx - lx) < 18);
-        if (!existing) createBall(d, lx);
+        if (!existing) createBall(d, lx, vx);
       }
       const b = balls.find(ball => ball.d === d && ball.mode === 'drift');
       if (b) b.r = clamp(b.r + removed * .018, R0, RMAX);
@@ -391,6 +391,15 @@
     }
 
     document.documentElement.classList.toggle('silva-snow-hover', !!findBall(event.clientX, event.clientY));
+    for (const b of balls) {
+      if (b.held) continue;
+      const dist = Math.hypot(event.clientX - b.px, event.clientY - b.py);
+      if (dist > b.r + 18) continue;
+      const speed = Math.hypot(dx, dy);
+      if (speed < 3) continue;
+      b.vx = clamp(b.vx + dx * clamp(speed * 5, 18, 180), -420, 420);
+      if (b.mode === 'drift') b.mode = 'roll';
+    }
     if (event.buttons) return;
     if (Math.hypot(dx, dy) < 2) return;
 
@@ -400,7 +409,7 @@
       if (lx < 6 || lx > d.w - 6) continue;
       const top = 14 - surfaceHeight(d, lx);
       if (ly < top - 14 || ly > top + 24) continue;
-      carveAtPointer(d, lx);
+      carveAtPointer(d, lx, dx * 18);
       for (const b of balls) {
         if (b.d !== d || b.mode !== 'drift') continue;
         if (Math.abs(b.lx - lx) < 20) {
@@ -492,6 +501,24 @@
 
   function stepBall(b, dt) {
     if (b.held) { placeBall(b); return true; }
+    if (b.mode === 'roll') {
+      b.lx += b.vx * dt;
+      b.vx *= Math.exp(-1.35 * dt);
+      if (b.lx <= 2 || b.lx >= b.d.w - 2) {
+        b.mode = 'air';
+        b.px = b.d.rect.left + clamp(b.lx, 0, b.d.w);
+        b.py = b.d.rect.top - surfaceHeight(b.d, clamp(b.lx, 0, b.d.w)) - b.r;
+        b.vy = -25;
+      } else {
+        gaussianCarve(b.d.heights, b.lx, 1.25 * dt, 9);
+        b.r = clamp(b.r + .08 * Math.abs(b.vx) * dt, R0, RMAX);
+        b.px = b.d.rect.left + b.lx;
+        b.py = b.d.rect.top - surfaceHeight(b.d, b.lx) - b.r;
+        if (Math.abs(b.vx) < 3) b.mode = 'drift';
+        placeBall(b);
+        return true;
+      }
+    }
     if (b.mode === 'drift') {
       const surface = b.d.rect.top - surfaceHeight(b.d, b.lx);
       b.px = b.d.rect.left + b.lx;
