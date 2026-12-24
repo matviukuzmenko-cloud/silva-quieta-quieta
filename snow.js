@@ -3,10 +3,11 @@
   if (window.__snow) return; window.__snow = 1;
   const ANCHORS = '.mac-lid-front, .app-card, .install-card, .xcmp, .site-footer, body > footer';
   const STEP = 3, HEAD = 64, PAD = 30, RMAX = Infinity, G = 1700;
+  let groundSnow = null;
   const WAIT = 3.5, REGROW = 8; // секунд: пауза после следа и время полного зарастания
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const style = document.createElement('style');
-  style.textContent = 'body{isolation:isolate}img.snow-cap,.snowfall,svg.drift,div.drift{display:none!important}.snow-c{pointer-events:none;left:0;top:0}';
+  style.textContent = 'body{isolation:isolate}img.snow-cap,.snowfall,svg.drift,div.drift{display:none!important}.snow-c{pointer-events:none;left:0;top:0}html.snow-grab,html.snow-grab *{cursor:grabbing!important}';
   document.head.appendChild(style);
   const rand = (a, b) => a + Math.random() * (b - a);
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -22,6 +23,7 @@
     W = document.documentElement.clientWidth; H = innerHeight;
     sky = canvas('fixed', -1, W, H); fx = canvas('fixed', 9, W, H);
     groundSnow = new Float32Array(Math.ceil(W / STEP));
+    for (let i = 0; i < groundSnow.length; i++) groundSnow[i] = 0;
     flakes = Array.from({ length: Math.min(110, W * H / 14000 | 0) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.8, 2.3), p: rand(0, 6.3), a: rand(.4, .85) }));
   }
   addEventListener('resize', resize); resize();
@@ -40,7 +42,7 @@
       base[i] = (wave + mound) * Math.min(1, Math.sqrt(edge / 16));
     }
     const grain = Array.from({ length: w / 5 | 0 }, () => [rand(4, w - 4), Math.random()]);
-    return { el, w, n, top, base, h: base.slice(), hit: new Float64Array(n), grain, c: canvas('absolute', 8, w + PAD * 2, HEAD + 44), X: 0, Y: 0, dirty: 1, alpha: -1 };
+    return { el, w, n, top, base, h: base.slice(), hit: new Float64Array(n), grain, c: canvas('absolute', 1200, w + PAD * 2, HEAD + 44), X: 0, Y: 0, dirty: 1, alpha: -1 };
   }
   const drop = d => { d.c.canvas.remove(); drifts.delete(d.el); balls = balls.filter(b => b.free || b.d !== d); };
   function scan() {
@@ -79,11 +81,12 @@
     for (const b of balls) {
       if (b.free) continue;
       const x = b.d.X + b.x - scrollX;
-      const i = Math.min(b.d.n - 1, Math.round(b.x / STEP));
+      const i = Math.round(b.x / STEP);
       const y = b.d.Y + b.d.top[i] - b.r - scrollY;
       if (Math.hypot(e.clientX - x, e.clientY - y) <= b.r + 12) {
-        heldPointer = { id: e.pointerId, b };
+        heldPointer = { id: e.pointerId, b, tx: e.clientX, ty: e.clientY, trail: [[e.clientX, e.clientY, e.timeStamp]] };
         b.grabbed = true;
+        b.free = false;
         document.documentElement.classList.add('snow-grab');
         e.preventDefault();
         e.stopPropagation();
@@ -93,15 +96,22 @@
   }, true);
   addEventListener('pointermove', e => {
     if (!heldPointer || heldPointer.id !== e.pointerId) return;
+    heldPointer.tx = e.clientX;
+    heldPointer.ty = e.clientY;
+    heldPointer.trail.push([e.clientX, e.clientY, e.timeStamp]);
+    while (heldPointer.trail.length > 2 && e.timeStamp - heldPointer.trail[0][2] > 100) heldPointer.trail.shift();
     const b = heldPointer.b;
-    b.tx = e.clientX + scrollX - b.d.X;
+    b.tx = heldPointer.tx + scrollX - b.d.X;
     b.x = clamp(b.tx, 0, b.d.w);
   }, { passive: true });
   function releaseHeld(e) {
     if (!heldPointer || heldPointer.id !== e.pointerId) return;
-    heldPointer.b.grabbed = false;
+    const h = heldPointer;
     heldPointer = null;
     document.documentElement.classList.remove('snow-grab');
+    const b = h.b;
+    b.grabbed = false;
+    if (!b.free) release(b);
   }
   addEventListener('pointerup', releaseHeld, true);
   addEventListener('pointercancel', releaseHeld, true);
@@ -127,10 +137,17 @@
     } else b.idle += dt;
     d.dirty = 1;
     if (b.x < 6 || b.x > d.w - 6) release(b);
-    else if (b.idle > 4) b.r -= dt * 8;
     return b.r > 3;
   }
-  let groundSnow = null;
+  function burst(x, y, r) {
+    const i = clamp(Math.round((x - scrollX) / STEP), 0, groundSnow.length - 1);
+    const span = 6 + Math.round(r * .35);
+    for (let k = i - span; k <= i + span; k++) {
+      if (k < 0 || k >= groundSnow.length) continue;
+      const dx = (k - i) * STEP;
+      groundSnow[k] = Math.min(48, groundSnow[k] + Math.max(.2, r * .12) * Math.exp(-(dx * dx) / (2 * span * span)));
+    }
+  }
   function fall(b, dt) {
     const before = b.Y + b.r;
     b.vy += G * dt; b.X += b.vx * dt; b.Y += b.vy * dt; b.rot += b.vx * dt / b.r;
@@ -139,14 +156,7 @@
     for (const d of drifts.values())
       if (d !== b.d && d.alpha > .5 && b.X > d.X && b.X < d.X + d.w && before <= d.Y && low >= d.Y) floor = d.Y;
     if (!floor) return true;
-    const i = clamp(Math.round((b.X - scrollX) / STEP), 0, groundSnow.length - 1);
-    const span = 8 + Math.round(b.r * .4);
-    for (let k = i - span; k <= i + span; k++) {
-      if (k < 0 || k >= groundSnow.length) continue;
-      const dx = (k - i) * STEP;
-      groundSnow[k] = Math.min(48, groundSnow[k] + Math.max(.25, b.r * .14) * Math.exp(-(dx * dx) / (2 * span * span)));
-    }
-    return false;
+    burst(b.X, floor - 3, b.r); return false;
   }
 
   function disc(c, x, y, r, fill) { c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); }
@@ -165,9 +175,30 @@
     for (let i = 0; i < d.n; i++) c.lineTo(X(i), S(i) - d.h[i] - 1.5);
     for (let i = d.n - 1; i >= 0; i--) c.lineTo(X(i), S(i) + Math.min(2.5, d.h[i] * .25));
     c.closePath(); solid(c);
+    for (const [x, q] of d.grain) { const i = Math.min(d.n - 1, Math.round(x / STEP)); disc(c, PAD + x, S(i) - q * d.h[i] * .85, .7, speck); }
     for (const b of balls) if (!b.free && b.d === d) {
       const i = Math.max(0, Math.min(d.n - 1, Math.round(b.x / STEP)));
       drawBall(c, PAD + b.x, S(i) - b.r, b.r, b.rot);
+    }
+
+    function drawGroundAccumulation(c) {
+      if (!groundSnow) return;
+      c.beginPath();
+      c.moveTo(0, H);
+      c.lineTo(0, H - 4);
+      for (let i = 0; i < groundSnow.length; i++) {
+        const x = i * STEP;
+        const y = H - groundSnow[i];
+        if (i === 0) c.lineTo(x, y);
+        else {
+          const px = (i - 1) * STEP;
+          const py = H - groundSnow[i - 1];
+          c.quadraticCurveTo(px, py, (px + x) * .5, (py + y) * .5);
+        }
+      }
+      c.lineTo(W, H);
+      c.closePath();
+      solid(c);
     }
   }
 
@@ -175,7 +206,7 @@
   function frame(ms) {
     const now = ms / 1000, dt = Math.max(.001, Math.min(.033, (ms - last) / 1000)); last = ms;
     dark = document.documentElement.dataset.theme === 'dark';
-    snow = '#fff'; edge = 'rgba(255,255,255,.12)'; speck = 'rgba(255,255,255,0)';
+    snow = dark ? '#e9e8e4' : '#fff'; edge = dark ? 'rgba(255,255,255,.5)' : 'rgba(125,145,175,.4)'; speck = 'rgba(130,145,170,.28)';
     if (now - scanned > .5) { scan(); scanned = now; }
     balls = balls.filter(b => b.free ? fall(b, dt) : roll(b, dt, now));
     for (const d of drifts.values()) {
@@ -192,25 +223,7 @@
       sky.globalAlpha = f.a; disc(sky, f.x, f.y, f.r, dark ? '#e9e8e4' : '#aebfd6');
     }
     fx.clearRect(0, 0, W, H);
-    if (groundSnow) {
-      fx.beginPath();
-      fx.moveTo(0, H);
-      fx.lineTo(0, H - 4);
-      for (let i = 0; i < groundSnow.length; i++) {
-        const x = i * STEP;
-        const y = H - groundSnow[i];
-        if (i === 0) fx.lineTo(x, y);
-        else {
-          const px = (i - 1) * STEP;
-          const py = H - groundSnow[i - 1];
-          fx.quadraticCurveTo(px, py, (px + x) * .5, (py + y) * .5);
-        }
-      }
-      fx.lineTo(W, H);
-      fx.closePath();
-      fx.fillStyle = snow;
-      fx.fill();
-    }
+    drawGroundAccumulation(fx);
     for (const b of balls) if (b.free) drawBall(fx, b.X - scrollX, b.Y - scrollY, b.r, b.rot);
     bits = bits.filter(p => {
       p.life -= dt; p.vy += G * .6 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
