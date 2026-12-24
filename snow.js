@@ -102,7 +102,7 @@
       rect: null,
       fullDepth: [],
       depth: [],
-      depthByStage: [1, 1, 1, 1],
+      depthByStage: [.28, .45, .7, 1],
       scale: 1,
       scaleTarget: 1,
       dugAt: 0
@@ -182,7 +182,7 @@
     d.scaleTarget = 3.2;
     d.scale += (d.scaleTarget - d.scale) * (1 - Math.exp(-dt * .18));
     for (let stage = 0; stage < d.depthByStage.length; stage++) {
-      d.depthByStage[stage] += (.32 - d.depthByStage[stage]) * (1 - Math.exp(-dt * .12));
+      d.depthByStage[stage] += (1 - d.depthByStage[stage]) * (1 - Math.exp(-dt * .12));
     }
     for (let i = 0; i < d.depth.length; i++) {
       const x = i * STEP;
@@ -207,7 +207,8 @@
 
   function surfaceHeight(d, x) {
     const i = clamp(Math.round(x / STEP), 0, d.depth.length - 1);
-    return d.depth[i] * d.scale;
+    const stage = clamp(Math.floor(i / Math.max(1, d.depth.length / d.depthByStage.length)), 0, d.depthByStage.length - 1);
+    return d.depth[i] * d.scale * d.depthByStage[stage];
   }
 
   function drawDrift(d) {
@@ -224,11 +225,13 @@
     ctx.lineTo(0, 18);
     for (let i = 0; i < d.depth.length; i++) {
       const x = i * STEP;
-      const y = 18 - d.depth[i] * d.scale;
+      const stage = clamp(Math.floor(i / Math.max(1, d.depth.length / d.depthByStage.length)), 0, d.depthByStage.length - 1);
+      const y = 18 - d.depth[i] * d.scale * d.depthByStage[stage];
       if (i === 0) ctx.lineTo(x, y);
       else {
         const px = (i - 1) * STEP;
-        const py = 18 - d.depth[i - 1] * d.scale;
+        const pstage = clamp(Math.floor((i - 1) / Math.max(1, d.depth.length / d.depthByStage.length)), 0, d.depthByStage.length - 1);
+        const py = 18 - d.depth[i - 1] * d.scale * d.depthByStage[pstage];
         ctx.quadraticCurveTo(px, py, (px + x) * .5, (py + y) * .5);
       }
     }
@@ -243,11 +246,13 @@
     ctx.lineTo(0, 14);
     for (let i = 0; i < d.depth.length; i++) {
       const x = i * STEP;
-      const y = 14 - d.depth[i] * d.scale;
+      const stage = clamp(Math.floor(i / Math.max(1, d.depth.length / d.depthByStage.length)), 0, d.depthByStage.length - 1);
+      const y = 14 - d.depth[i] * d.scale * d.depthByStage[stage];
       if (i === 0) ctx.lineTo(x, y);
       else {
         const px = (i - 1) * STEP;
-        const py = 14 - d.depth[i - 1] * d.scale;
+        const pstage = clamp(Math.floor((i - 1) / Math.max(1, d.depth.length / d.depthByStage.length)), 0, d.depthByStage.length - 1);
+        const py = 14 - d.depth[i - 1] * d.scale * d.depthByStage[pstage];
         ctx.quadraticCurveTo(px, py, (px + x) * .5, (py + y) * .5);
       }
     }
