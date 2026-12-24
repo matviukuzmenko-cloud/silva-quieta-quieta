@@ -2,7 +2,7 @@
 (() => {
   if (window.__snow) return; window.__snow = 1;
   const ANCHORS = '.mac-lid-front, .app-card, .install-card, .xcmp, .site-footer, body > footer';
-  const STEP = 3, HEAD = 64, PAD = 30, RMAX = 24, G = 1700;
+  const STEP = 3, HEAD = 64, PAD = 30, RMAX = Infinity, G = 1700;
   const WAIT = 3.5, REGROW = 8; // секунд: пауза после следа и время полного зарастания
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const style = document.createElement('style');
@@ -88,11 +88,10 @@
         const next = Math.max(floor, d.h[i] - (d.h[i] - floor) * Math.min(1, k * dt * 30));
         eaten += (d.h[i] - next) * STEP; d.h[i] = next; d.hit[i] = now;
       }
-      b.r = Math.min(RMAX, Math.sqrt(b.r * b.r + eaten * .45));
+      b.r = Math.sqrt(b.r * b.r + eaten * .45);
     } else b.idle += dt;
     d.dirty = 1;
     if (b.x < 6 || b.x > d.w - 6) release(b);
-    else if (b.idle > 4) b.r -= dt * 8;
     return b.r > 3;
   }
   function burst(x, y, r) {
