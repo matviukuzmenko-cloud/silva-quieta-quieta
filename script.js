@@ -529,3 +529,6 @@
       .catch(() => {});
   } catch (e) {}
 })();
+
+/* Зимний снег */
+document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=1' }));
