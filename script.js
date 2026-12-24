@@ -8,7 +8,6 @@
   };
   const lang = () => (root.lang === 'en' ? 'en' : 'ru');
   if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.classList.add('is-apple'); // символ Apple есть только в шрифтах Apple
-  $$('a[href$="#bug"]').forEach((a) => { a.setAttribute('href', '/help/report/'); });
 
   const GH_REPO = 'matviukuzmenko-cloud/silva-quieta';
   const GH_API = 'https://api.github.com/repos/' + GH_REPO;
@@ -151,52 +150,6 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const downloadToast = $('#download-toast');
-  const downloadPath = '/releases/download/2.2.0/Silva-Quieta-2.2.0.dmg';
-  let toastTimer = 0;
-  let toastHideTimer = 0;
-  $$('a[href]').forEach((link) => {
-    if (new URL(link.href, location.href).pathname.endsWith(downloadPath)) {
-      link.classList.add('download-trigger');
-    }
-  });
-  const showDownloadToast = () => {
-    if (!downloadToast) return;
-    window.clearTimeout(toastTimer);
-    window.clearTimeout(toastHideTimer);
-    downloadToast.classList.remove('is-visible', 'is-progressing');
-    downloadToast.hidden = false;
-    void downloadToast.offsetWidth;
-    requestAnimationFrame(() => downloadToast.classList.add('is-visible', 'is-progressing'));
-    toastTimer = window.setTimeout(() => {
-      downloadToast.classList.remove('is-visible', 'is-progressing');
-      toastHideTimer = window.setTimeout(() => { downloadToast.hidden = true; }, 350);
-    }, 4000);
-  };
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    const link = event.target.closest('a[href]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (link.target && link.target !== '_self') return;
-    const url = new URL(link.href, location.href);
-    if (!url.pathname.endsWith(downloadPath)) return;
-    showDownloadToast();
-  });
-  const bugReportForm = $('#bug-report-form');
-  if (bugReportForm) {
-    const submitButton = $('#report-submit-button', bugReportForm);
-    const submitStatus = $('#report-submit-status', bugReportForm);
-    bugReportForm.addEventListener('submit', () => {
-      if (submitButton) submitButton.disabled = true;
-      if (submitStatus) submitStatus.hidden = false;
-      bugReportForm.setAttribute('aria-busy', 'true');
-    });
-    window.addEventListener('pageshow', () => {
-      if (submitButton) submitButton.disabled = false;
-      if (submitStatus) submitStatus.hidden = true;
-      bugReportForm.removeAttribute('aria-busy');
-    });
-  }
   const samePage = (u) => {
     const clean = (p) => p.replace(/index\.html$/, '').replace(/\/+$/, '');
     return u.origin === location.origin && clean(u.pathname) === clean(location.pathname);
@@ -543,18 +496,6 @@
   window.addEventListener('pageshow', (e) => { if (e.persisted) checkSite(); });
 
   /* stats: shared/silva.js */
-
-  const tv = $('#terra-video');
-  if (tv) {
-    const fallback = () => { tv.controls = true; };
-    const play = () => { const p = tv.play(); if (p && p.catch) p.catch(fallback); };
-    if (reduced) fallback();
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) play(); else tv.pause(); }), { threshold: 0.2 }).observe(tv);
-    } else play();
-    tv.addEventListener('error', fallback);
-  }
-
 })();
 
 /* Автообновление кэша: если на сервере изменились страница, CSS или JS,
@@ -588,3 +529,6 @@
       .catch(() => {});
   } catch (e) {}
 })();
+
+/* Зимний снег */
+document.head.appendChild(Object.assign(document.createElement('script'), { src: 'snow.js?v=1' }));
