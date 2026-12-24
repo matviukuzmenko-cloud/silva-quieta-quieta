@@ -20,7 +20,7 @@
   function resize() {
     sky && sky.canvas.remove(); fx && fx.canvas.remove();
     W = document.documentElement.clientWidth; H = innerHeight;
-    sky = canvas('fixed', -1, W, H); fx = canvas('fixed', 9, W, H);
+    sky = canvas('fixed', -1, W, H); fx = canvas('fixed', 20, W, H);
     flakes = Array.from({ length: Math.min(110, W * H / 14000 | 0) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.8, 2.3), p: rand(0, 6.3), a: rand(.4, .85) }));
   }
   addEventListener('resize', resize); resize();
@@ -39,7 +39,7 @@
       base[i] = (wave + mound) * Math.min(1, Math.sqrt(edge / 16));
     }
     const grain = Array.from({ length: w / 5 | 0 }, () => [rand(4, w - 4), Math.random()]);
-    return { el, w, n, top, base, h: base.slice(), hit: new Float64Array(n), grain, c: canvas('absolute', 8, w + PAD * 2, HEAD + 44), X: 0, Y: 0, dirty: 1, alpha: -1 };
+    return { el, w, n, top, base, h: base.slice(), hit: new Float64Array(n), grain, c: canvas('absolute', 20, w + PAD * 2, HEAD + 44), X: 0, Y: 0, dirty: 1, alpha: -1 };
   }
   const drop = d => { d.c.canvas.remove(); drifts.delete(d.el); balls = balls.filter(b => b.free || b.d !== d); };
   function scan() {
