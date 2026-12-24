@@ -166,7 +166,6 @@
     c.beginPath();
     for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.2832, q = r * (1 + .035 * Math.sin(3 * (a - rot)) + .025 * Math.sin(7 * (a - rot))); c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
     solid(c);
-    for (let i = 0; i < r * 1.2; i++) disc(c, x + Math.cos(rot + i * 2.4) * r * .85 * Math.sqrt((i % 11) / 11), y + Math.sin(rot + i * 2.4) * r * .85 * Math.sqrt((i % 11) / 11), .8, speck);
   }
   function drawDrift(d) {
     const c = d.c; c.clearRect(0, 0, d.w + PAD * 2, HEAD + 44);
@@ -175,7 +174,6 @@
     for (let i = 0; i < d.n; i++) c.lineTo(X(i), S(i) - d.h[i] - 1.5);
     for (let i = d.n - 1; i >= 0; i--) c.lineTo(X(i), S(i) + Math.min(2.5, d.h[i] * .25));
     c.closePath(); solid(c);
-    for (const [x, q] of d.grain) { const i = Math.min(d.n - 1, Math.round(x / STEP)); disc(c, PAD + x, S(i) - q * d.h[i] * .85, .7, speck); }
     for (const b of balls) if (!b.free && b.d === d) {
       const i = Math.max(0, Math.min(d.n - 1, Math.round(b.x / STEP)));
       drawBall(c, PAD + b.x, S(i) - b.r, b.r, b.rot);
@@ -206,7 +204,7 @@
   function frame(ms) {
     const now = ms / 1000, dt = Math.max(.001, Math.min(.033, (ms - last) / 1000)); last = ms;
     dark = document.documentElement.dataset.theme === 'dark';
-    snow = dark ? '#e9e8e4' : '#fff'; edge = dark ? 'rgba(255,255,255,.5)' : 'rgba(125,145,175,.4)'; speck = 'rgba(130,145,170,.28)';
+    snow = dark ? '#f7f7f5' : '#fff'; edge = 'rgba(255,255,255,.15)'; speck = 'rgba(255,255,255,0)';
     if (now - scanned > .5) { scan(); scanned = now; }
     balls = balls.filter(b => b.free ? fall(b, dt) : roll(b, dt, now));
     for (const d of drifts.values()) {
