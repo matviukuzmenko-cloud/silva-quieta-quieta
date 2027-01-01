@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="150" y1="80" x2="1420" y2="850" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172523"/>
+      <stop offset=".52" stop-color="#111819"/>
+      <stop offset="1" stop-color="#080A0C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(460 0 0 290 810 392)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9DC2B5" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#9DC2B5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="245" y1="626" x2="1370" y2="253" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8D9D0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C8D9D0" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C8D9D0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#glow)" d="M0 0h1600v900H0z"/>
+  <g stroke="url(#line)" stroke-width="1">
+    <path d="M-70 700c210-250 410-278 606-189 196 89 360 70 516-91 155-160 367-203 638-87"/>
+    <path d="M-45 751c210-250 410-278 606-189 196 89 360 70 516-91 155-160 367-203 638-87"/>
+    <path d="M-20 802c210-250 410-278 606-189 196 89 360 70 516-91 155-160 367-203 638-87"/>
+    <path d="M5 853c210-250 410-278 606-189 196 89 360 70 516-91 155-160 367-203 638-87"/>
+  </g>
+  <g fill="#D5E6DC">
+    <circle cx="340" cy="235" r="2" opacity=".56"/>
+    <circle cx="588" cy="158" r="1.5" opacity=".45"/>
+    <circle cx="1058" cy="204" r="2" opacity=".62"/>
+    <circle cx="1284" cy="346" r="1.5" opacity=".5"/>
+    <circle cx="753" cy="676" r="2" opacity=".44"/>
+  </g>
+  <rect x="1" y="1" width="1598" height="898" rx="28" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2"/>
+</svg>

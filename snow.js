@@ -1,7 +1,7 @@
 /* Зимнее оформление: снегопад и снежные шапки, из которых можно катать комы. */
 (() => {
   if (window.__snow) return; window.__snow = 1;
-  const ANCHORS = '.mac-lid-front, .app-card, .install-card, .xcmp, .site-footer, body > footer';
+  const ANCHORS = '.mac-lid-front, .app-card, .price-card, .install-card, .xcmp, .site-footer, body > footer';
   const STEP = 3, HEAD = 64, PAD = 30, RMAX = Infinity, G = 1700;
   const WAIT = 3.5, REGROW = 8; // секунд: пауза после следа и время полного зарастания
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
